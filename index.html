@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana transit payment</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20280%20280%22%3E%3Crect%20width%3D%22280%22%20height%3D%22280%22%20rx%3D%2278%22%20fill%3D%22%23F2A65A%22%2F%3E%3Csvg%20x%3D%2255%22%20y%3D%2255%22%20width%3D%22170%22%20height%3D%22170%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%2322212A%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2214%22%20rx%3D%223%22%2F%3E%3Cpath%20d%3D%22M4%2011h16%22%2F%3E%3Cpath%20d%3D%22M8%2017v3M16%2017v3%22%2F%3E%3C%2Fsvg%3E%3C%2Fsvg%3E">
+<meta name="claude:search" content="A multi-page project website presenting Dana, a simplified transit payment ecosystem with an app, a tap card and cash top-up for older and low-tech riders. Visitors move between pages on background, design criteria, a weighted decision matrix, detailed app design, prototyping, implementation, costs, references and appendices. Minimal, futuristic look with a fine grid, an illustrated phone with a large orange pay button, and orange accents. Similar to a student design report or product case study site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d11);--ink:light-dark(#22212A,#eef1f5);--ink2:light-dark(#4a5260,#a9b1bf);--line:light-dark(#e9ecf1,#1a1e26);--rule:light-dark(#d9dee6,#262c37);--card:light-dark(#f6f7f9,#12151b);--or:#F2A65A;--ort:light-dark(#9a4d0b,#F2A65A);--orl:light-dark(#fdf0e3,#2a1d10);--route:light-dark(#22212A,#eef1f5);--g1:light-dark(#ffffff,#1a1e26);--g2:light-dark(#eef1f5,#10131a);--shadow:light-dark(#0c0e1214,#00000066)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.btn,.nav a,.stat b,.bar b{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.page:not([hidden]){animation:pin .5s cubic-bezier(.2,.7,.2,1)}@keyframes pin{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--ink2)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+html{background:var(--bg)}body{background:transparent}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:.5}
+.bgfx canvas{display:block;transition:opacity .32s ease}
+.top,main,.foot{position:relative;z-index:1}.top{position:sticky;z-index:5}
+.bgfx{--sk:color-mix(in srgb,var(--ink) 32%,transparent);--sk2:color-mix(in srgb,var(--ink) 14%,transparent)}
+.bgfx .k{stroke:var(--ink);fill:none}.bgfx .o{stroke:var(--or);fill:none}.bgfx .sk{stroke:var(--sk);fill:none}.bgfx .w{stroke:var(--bg);fill:none}
+.bgfx .kf{fill:var(--ink)}.bgfx .of{fill:var(--or)}.bgfx .bf{fill:var(--bg)}.bgfx .skf{fill:var(--sk)}.bgfx .sk2f{fill:var(--sk2)}
+.bgfx .tk{fill:var(--bg);stroke:var(--ink);stroke-width:2}.bgfx .st{fill:var(--bg);stroke:var(--ink);stroke-width:3}
+.bgfx .tl{font:600 14px Inter,sans-serif;fill:var(--ink)}.bgfx .tlc{font:600 14px Inter,sans-serif;fill:var(--ink);text-anchor:middle}
+.bgfx .tlw{font:700 14px Inter,sans-serif;fill:var(--bg);text-anchor:middle}.bgfx .ct{font:700 18px "Space Grotesk",sans-serif;fill:var(--bg)}
+.bgfx .big{font:600 60px "Space Grotesk",sans-serif;fill:var(--ink)}.bgfx .bigc{font:600 64px "Space Grotesk",sans-serif;fill:var(--or);text-anchor:middle}
+.bgfx .sk2{stroke:var(--sk2);fill:none}.bgfx .tko{fill:color-mix(in srgb,var(--or) 22%,var(--bg));stroke:var(--or);stroke-width:2}
+.bgfx .st.on{fill:var(--or);stroke:var(--or)}.bgfx .cell{fill:var(--sk2);stroke:var(--sk);stroke-width:1}
+.bgfx .flap{font-family:"Space Grotesk",sans-serif;font-weight:700;fill:var(--ink);text-anchor:middle;dominant-baseline:central}.bgfx .fo{fill:var(--or)}
+</style>
+<div class="bgfx" aria-hidden="true"><canvas id="bgcv"></canvas></div>
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+.top .in{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px "Space Grotesk",sans-serif;flex:none;padding:14px 0}
+.logo .ico{display:block;flex:none}.logo .word{display:block;color:var(--ink)}.heroico{display:block;margin-bottom:18px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--ink2);padding:0 12px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent}
+.nav a:hover{color:var(--ink)}
+.nav a[aria-current=page]{color:var(--ink);border-bottom-color:var(--or)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+</style>
+<header class="top"><div class="in"><a class="logo" href="#home" aria-label="Dana home"><svg class="ico" width="32" height="32" viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="78" fill="#F2A65A"/><svg x="55" y="55" width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#22212A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 17v3M16 17v3"/></svg></svg><svg class="word" height="17" viewBox="76 388 410 130" fill="currentColor" role="img" aria-label="Dana"><path transform="translate(66.40 516) scale(0.18)" d="M65 0L65-700L513-700L633-580L633-120L513 0L65 0ZM201-116L446-116L497-167L497-533L446-584L201-584L201-116ZM802.8 0L710.8-92L710.8-206L802.8-298L1055.8-298L1055.8-361L1024.8-392L874.8-392L844.8-361L844.8-333L714.8-333L714.8-390L821.8-498L1078.8-498L1185.8-390L1185.8 0L1066.8 0L1066.8-71L992.8 0L802.8 0ZM865.8-102L983.8-102L1055.8-171L1055.8-204L867.8-204L840.8-177L840.8-127L865.8-102ZM1278.6 0L1278.6-498L1400.6-498L1400.6-415L1483.6-498L1644.6-498L1755.6-387L1755.6 0L1623.6 0L1623.6-351L1589.6-386L1505.6-386L1410.6-290L1410.6 0L1278.6 0ZM1925.3 0L1833.3-92L1833.3-206L1925.3-298L2178.3-298L2178.3-361L2147.3-392L1997.3-392L1967.3-361L1967.3-333L1837.3-333L1837.3-390L1944.3-498L2201.3-498L2308.3-390L2308.3 0L2189.3 0L2189.3-71L2115.3 0L1925.3 0ZM1988.3-102L2106.3-102L2178.3-171L2178.3-204L1990.3-204L1963.3-177L1963.3-127L1988.3-102Z"/></svg></a><nav class="nav" id="nav"><a href="#home">Overview</a><a href="#background">Background</a><a href="#problem">Problem</a><a href="#options">Options</a><a href="#design">Design</a><a href="#prototype">Prototype</a><a href="#plan">Plan & cost</a><a href="#outlook">Outlook</a><a href="#references">References</a><a href="#appendices">Appendices</a></nav></div></header>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1340px;margin:0 auto;min-height:min(82vh,760px)}
+.hx,.stat{background:color-mix(in srgb,var(--bg) 90%,transparent);border-radius:18px}.hx{padding:clamp(12px,2vw,24px)}
+.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.04;letter-spacing:-.025em;margin:0 0 18px;font-weight:600}
+.lead{font-size:clamp(17px,1.6vw,19px);color:var(--ink2);max-width:60ch;margin:0 0 18px}
+.hmw{border-left:2px solid var(--or);padding:4px 0 4px 16px;max-width:62ch;margin:0 0 14px}
+.meta{font-size:14px;color:var(--ink2)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--rule);text-decoration:none;font-weight:600;font-size:15px}
+.btn.pri{background:var(--or);border-color:var(--or);color:#22212A}
+.art{width:100%;height:auto;max-height:560px}
+.art .lbl{font:500 13px Inter,sans-serif;fill:var(--ink2)}
+.ph1{font:500 13px Inter,sans-serif;fill:var(--ink2)}.ph2{font:700 30px "Space Grotesk",sans-serif;fill:var(--ink)}.ph3{font:400 12px Inter,sans-serif;fill:var(--ink2)}.ph3b{font:600 14px Inter,sans-serif;fill:var(--ink)}
+.pay{font:700 30px "Space Grotesk",sans-serif;fill:#22212A;letter-spacing:.04em}.cardt{font:700 20px "Space Grotesk",sans-serif;fill:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-block:1px solid var(--rule);padding-block:0}
+.stat{padding:26px 22px 26px 0;border-right:1px solid var(--rule);margin-right:22px}
+.stat:last-child{border:0;margin:0}
+.stat b{display:block;font-size:clamp(30px,3.4vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.stat span{display:block;font-size:14px;color:var(--ink2);margin-top:6px}
+.stat.accent b{color:var(--ort)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.art{max-height:420px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{border-right:0;border-bottom:1px solid var(--rule);margin:0;padding-right:12px}}
+</style>
+<style>
+.phead{border-bottom:1px solid var(--rule);background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px}
+.phead>*{max-width:1240px;margin-inline:auto}
+.crumb{font-size:14px;color:var(--ort);font-weight:600;margin:0 auto 10px}
+.phead h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.025em;margin:0 auto 12px;font-weight:600}
+.phead .lead{margin-bottom:0}
+.col{max-width:880px;margin:0 auto;background:color-mix(in srgb,var(--bg) 78%,transparent);border-radius:22px;padding:clamp(18px,3vw,36px)}
+.col h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.015em;margin:48px 0 14px;font-weight:600}
+.col h2:first-child{margin-top:0}
+.col h3{font-size:19px;margin:32px 0 8px;font-weight:600}
+.col p,.col li{max-width:70ch}
+.col ul{padding-left:20px}.col li{margin-bottom:6px}.col li::marker{color:var(--or)}
+mark.todo{background:var(--orl);color:var(--ink);border:1px dashed var(--or);border-radius:6px;padding:1px 6px;font-size:.92em}
+figure{margin:26px 0}
+figcaption{font-size:14px;font-weight:600;margin-bottom:10px}
+.tbl table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tbl th{text-align:left;font-weight:600;font-size:13.5px;color:var(--ink2);border-bottom:1.5px solid var(--ink);padding:10px 12px 10px 0}
+.tbl td{border-bottom:1px solid var(--rule);padding:11px 12px 11px 0;vertical-align:top}
+.matrix tr:last-child td{color:var(--ort);font-weight:600}.matrix td:last-child{font-weight:600}
+.matrix tr:last-child td{border-bottom:1.5px solid var(--ink)}
+.ph .frame{aspect-ratio:16/7;border:1px dashed var(--rule);border-radius:14px;display:grid;place-items:center;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:24px 24px;color:var(--ink2);font-size:14px}
+.ph figcaption{font-weight:400;margin:10px 0 0;color:var(--ink2)}
+.bars{margin:18px 0 8px;padding:20px;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
+.bar{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.2em;gap:14px;align-items:center;padding:8px 0}
+.bl{font-size:14.5px}.bt{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bt i{display:block;height:100%;background:var(--ink2);border-radius:5px}
+.bar b{text-align:right;font-size:18px}.bar.win .bt i{background:var(--or)}.bar.win b,.bar.win .bl{color:var(--ort);font-weight:600}
+.note{font-size:13px;color:var(--ink2);margin:8px 0 0}
+.refs{padding-left:0;list-style:none}.refs li{padding-left:2.2em;text-indent:-2.2em;margin-bottom:14px;overflow-wrap:anywhere}
+.refs a{color:var(--ink2)}
+.own{margin-top:48px;font-size:14px;color:var(--ink2);border-top:1px solid var(--rule);padding-top:14px}
+.pn{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pn a{display:inline-flex;align-items:center;min-height:44px;font:600 16px "Space Grotesk",sans-serif;text-decoration:none;border-bottom:1.5px solid var(--or)}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 3em}.bl{grid-column:1/-1}}
+</style>
+<main id="main">
+<article class="page" id="p-home" hidden>
+
+<section class="hero band">
+ <div class="hx">
+  <svg class="heroico" width="64" height="64" viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="78" fill="#F2A65A"/><svg x="55" y="55" width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#22212A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 17v3M16 17v3"/></svg></svg>
+  <h1>Dana: pay for the bus with cash, a card, or one big button</h1>
+  <p class="lead">A hybrid payment system for Hà Nội’s buses. One account works with a simple app, a tap card or cash, with a voice guide and a family link, so older adults and children can ride on their own and fewer trips are made by motorbike.</p>
+  <p class="hmw"><strong>How might we</strong> partly address air pollution in Hà Nội by making public transport simple to pay for, so that older adults and children can ride the bus on their own? <mark class="todo">To add: check wording matches the team’s Task 3 statement</mark></p>
+  <p class="meta">Design area: air pollution in Hà Nội · Group: Bao Dainasty</p>
+  <div class="cta"><a class="btn pri" href="#options">See why Dana won</a><a class="btn" href="#design">Explore the design</a></div>
+ </div>
+ <svg class="art" viewBox="0 0 520 460" role="img" aria-label="Dana app on a phone showing a large orange Pay button, next to a Dana tap card and a bus route line">
+  <defs>
+   <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--g1)"/><stop offset="1" stop-color="var(--g2)"/></linearGradient>
+   <linearGradient id="og" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7BC80"/><stop offset="1" stop-color="#E8924A"/></linearGradient>
+   <linearGradient id="cd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b1f27"/><stop offset="1" stop-color="#383f4c"/></linearGradient>
+  </defs>
+  <g stroke="var(--line)" stroke-width="1" fill="none">
+   <line x1="0" y1="30" x2="520" y2="30"/><line x1="0" y1="80" x2="520" y2="80"/><line x1="0" y1="130" x2="520" y2="130"/><line x1="0" y1="180" x2="520" y2="180"/><line x1="0" y1="230" x2="520" y2="230"/><line x1="0" y1="280" x2="520" y2="280"/><line x1="0" y1="330" x2="520" y2="330"/><line x1="0" y1="380" x2="520" y2="380"/><line x1="0" y1="430" x2="520" y2="430"/>
+   <line x1="10" y1="0" x2="10" y2="460"/><line x1="60" y1="0" x2="60" y2="460"/><line x1="110" y1="0" x2="110" y2="460"/><line x1="160" y1="0" x2="160" y2="460"/><line x1="210" y1="0" x2="210" y2="460"/><line x1="260" y1="0" x2="260" y2="460"/><line x1="310" y1="0" x2="310" y2="460"/><line x1="360" y1="0" x2="360" y2="460"/><line x1="410" y1="0" x2="410" y2="460"/><line x1="460" y1="0" x2="460" y2="460"/><line x1="510" y1="0" x2="510" y2="460"/>
+  </g>
+  <path d="M20 400 C120 400 140 330 230 330 S360 380 500 300" fill="none" stroke="var(--route)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="20" cy="400" r="9" fill="var(--bg)" stroke="var(--route)" stroke-width="4"/><text x="20" y="430" text-anchor="start" class="lbl">Hà Đông</text><circle cx="500" cy="300" r="9" fill="var(--bg)" stroke="var(--route)" stroke-width="4"/><text x="500" y="280" text-anchor="end" class="lbl">Hoàn Kiếm</text>
+  <ellipse cx="205" cy="425" rx="120" ry="12" fill="var(--shadow)"/>
+  <g transform="translate(120 20)">
+   <rect width="190" height="390" rx="30" fill="#0f1217"/>
+   <rect x="9" y="9" width="172" height="372" rx="23" fill="url(#gl)"/>
+   <rect x="70" y="18" width="50" height="7" rx="3.5" fill="#0f1217"/>
+   <text x="24" y="60" class="ph1">Good morning</text>
+   <text x="24" y="92" class="ph2">85,000 đ</text>
+   <text x="24" y="110" class="ph3">Balance</text>
+   <circle cx="95" cy="205" r="62" fill="url(#og)"/>
+   <circle cx="95" cy="205" r="62" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>
+   <text x="95" y="215" text-anchor="middle" class="pay">PAY</text>
+   <rect x="24" y="290" width="142" height="40" rx="20" fill="none" stroke="var(--ink2)" stroke-width="1.5"/>
+   <path d="M44 304 v12 M50 300 v20 M56 306 v8" stroke="var(--ink2)" stroke-width="2.5" stroke-linecap="round"/>
+   <text x="70" y="315" class="ph3b">Listen</text>
+   <text x="24" y="358" class="ph3">Text size: Large</text>
+  </g>
+  <g transform="translate(330 120) rotate(-10)">
+   <rect width="170" height="106" rx="12" fill="url(#cd)"/>
+   <rect x="16" y="30" width="30" height="23" rx="4" fill="#d9b56a"/>
+   <path d="M130 30 a14 14 0 0 1 0 22 M138 25 a22 22 0 0 1 0 32" stroke="#fff" stroke-opacity=".7" stroke-width="2.5" fill="none"/>
+   <text x="16" y="88" class="cardt">dana</text>
+   <rect x="0" y="0" width="170" height="106" rx="12" fill="none" stroke="#ffffff" stroke-opacity=".15"/>
+  </g>
+  <text x="415" y="262" text-anchor="middle" class="lbl">Tap card</text>
+  <text x="330" y="95" class="lbl">Cash top-up at any counter</text>
+ </svg>
+</section>
+<section class="band stats">
+ <div class="stat"><b>193</b><span>US AQI in Hà Nội on 30 November 2026, rated Unhealthy (IQAir, n.d.)</span></div>
+ <div class="stat"><b>≈ 9×</b><span>the WHO annual PM2.5 guideline: Hà Nội averaged 45.9 µg/m³ in 2025 (IQAir, 2026)</span></div>
+ <div class="stat"><b>240M</b><span>bus passengers carried by Hà Nội’s main operator in 2025 (Dtinews, 2026a)</span></div>
+ <div class="stat accent"><b>4.45/5</b><span>the hybrid’s weighted score, ahead of card only (3.60), cash (3.20) and app only (2.70)</span></div>
+</section>
+<div class="band body"><div class="col"><h2 id="group-declaration">Group Declaration</h2><p>All members listed below contributed directly to this website and agree with the contributions recorded.</p><figure class="tbl"><figcaption>Table 1. Team member contributions</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Group Member Name</th><th>Project Contributions</th></tr></thead><tbody><tr><td>Khang Tran</td><td>Project Details and Background: air pollution context, existing solutions. Presented Part 1 (Context).</td></tr><tr><td>Bao An</td><td>Problem Description, stakeholder analysis and Design Criteria. Presented Part 2 (The challenge).</td></tr><tr><td>Hà Bảo Đại</td><td>Design Solution Options and Design Selection (decision matrix), Cost Analysis; webmaster: built the website, compiled the Word version, References and Appendices. Presented Parts 3 and 7.</td></tr><tr><td>Minh Khoi</td><td>Detailed Design of the Dana app screens and Recommendations. Presented Part 4 (The design).</td></tr><tr><td>Phuc Khanh</td><td>Prototyping: the interactive app demo and bus-ride demo, flowcharts and demo video. Presented Part 5 (In real life).</td></tr><tr><td>Bao Khang</td><td>Implementation Plan and Other Considerations (evaluation, Triple Bottom Line, Journey Map). Presented Part 6 (Evaluation).</td></tr></tbody></table></div></figure><h2 id="1-project-details">1. Project Details</h2><p>Hà Nội’s air is among the most polluted of any capital city. On 30 November 2026 IQAir recorded a US AQI of 193, rated Unhealthy, with PM2.5 at 116 µg/m³ (IQAir, n.d.), about eight times the World Health Organization’s 24-hour guideline of 15 µg/m³ (World Health Organization, 2021). Vehicles are one of the main sources, and one that everyday choices can change: the city has about 6.9 million motorbikes and 1.1 million cars (VnExpress International, 2025a).</p><p>Yet paying for the bus is becoming harder for the people who need it most. Hà Nội is replacing paper monthly passes with electronic cards that cannot be bought with cash (VietnamNet, 2026), and many older adults are still hesitant or unable to pay digitally (Viet Nam News, 2026a).</p><p>The team therefore chose to design <strong>Dana</strong>: one account that riders can pay with by app, by tap card or by cash, with a voice guide and a family link, so that older adults and children can ride the bus independently instead of being driven by a relative on a motorbike.</p><p><strong>Needs statement:</strong> non-tech-savvy riders need a simple, trusted way to pay for the bus on their own, with help when something goes wrong (full statement in Section 3).</p>
+<p class="own">Section author: Khang Tran</p>
+<nav class="pn"><span></span><a href="#background">Background →</a></nav></div></div>
+</article>
+<article class="page" id="p-background" hidden>
+<header class="phead band"><p class="crumb">Dana · Background</p><h1>Background</h1><p class="lead">Hà Nội’s air, its buses, and the riders being left behind.</p></header>
+<div class="band body"><div class="col"><h2 id="2-background">2. Background</h2><h3>2.1 Context of the problem</h3><p>Poor air is not a one-off in Hà Nội. Its yearly average PM2.5 stayed between about 35 and 50 µg/m³ from 2017 to 2025, and the 2025 average of 45.9 µg/m³ was about nine times the WHO annual guideline of 5 µg/m³ (IQAir, 2026; World Health Organization, 2021). Using Berkeley Earth’s rule of thumb that breathing 22 µg/m³ of PM2.5 for a day harms health about as much as smoking one cigarette (Muller &amp; Muller, 2015), every resident “smokes” about two cigarettes a day.</p><figure class="tbl"><figcaption>Table 2. Hà Nội’s air at a glance</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Measure</th><th>Hà Nội</th><th>WHO guideline</th></tr></thead><tbody><tr><td>PM2.5 on 30 November 2026 (IQAir, n.d.)</td><td>116 µg/m³</td><td>15 µg/m³ (24-hour)</td></tr><tr><td>Yearly average PM2.5, 2025 (IQAir, 2026)</td><td>45.9 µg/m³</td><td>5 µg/m³ (annual)</td></tr><tr><td>Cigarette equivalent (Muller &amp; Muller, 2015)</td><td>≈ 2 a day, ≈ 760 a year</td><td>–</td></tr></tbody></table></div></figure><p>Vehicles matter most at rush hour: PM2.5 in Hà Nội peaks at 7–8 am and 6–7 pm (Hai &amp; Kim Oanh, 2013), and motorbikes produce about two-thirds of particle pollution in the inner city (VnExpress International, 2025b). Particle pollution is linked to asthma attacks, irregular heartbeats and heart attacks, and children and older adults are hit hardest (U.S. Environmental Protection Agency, 2026).</p><h3>2.2 Significance to stakeholders</h3><p>Three responses were considered. Banning fuel vehicles is outside the team’s control and raises fears for livelihoods (Al Jazeera, 2025). Electric scooters still put one vehicle per person on crowded roads. Public transport moves many people at once, and Hà Nội’s main operator already carried more than 240 million passengers in 2025 (Dtinews, 2026a). Getting more people onto buses was therefore chosen.</p><p>Payment is a real barrier to that goal. Viet Nam’s cashless payments reached 28 times GDP in 2025 (Viet Nam News, 2026b), but older adults and low-income groups are being left behind (Viet Nam News, 2026a). City officials name changing older passengers’ habits as one of the two biggest challenges of e-ticketing (Viet Nam News, 2025). Older hospital patients struggle to pay electronically (VietnamPlus, 2026), and an 80-year-old Hà Nội café owner accepts cash only (VnExpress International, 2024). With about 14.2 million people aged 60 and over in 2024, rising to 20.9 million by 2034 (Tuoi Tre News, 2026), the problem will grow.</p><h3>2.3 What is already being done</h3><figure class="tbl"><figcaption>Table 3. Existing payment options for Hà Nội buses and their gaps</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Existing option</th><th>What it offers</th><th>Gap for non-tech-savvy riders</th></tr></thead><tbody><tr><td>Hanoi Transport Ticket app</td><td>QR tickets and monthly passes on a phone (VietnamNet, 2025).</td><td>Needs a smartphone, registration and cashless top-up.</td></tr><tr><td>City chip card</td><td>Free card for passengers eligible for free travel, such as people over 60 (Dtinews, 2026b; VTV, 2025a).</td><td>Only for free-fare groups; no wallet, bills or family support.</td></tr><tr><td>Connected e-ticket system</td><td>Bank cards, QR codes and e-wallets on the whole network since 25 June 2026 (Lao Dong, 2026).</td><td>Assumes a bank account or e-wallet and confidence with apps.</td></tr><tr><td>E-wallets such as MoMo</td><td>Fast payments; MoMo aims to make its app usable without a manual (Thy An, 2026).</td><td>Crowded “super apps”; no card, no cash, no help on the spot.</td></tr></tbody></table></div></figure><h3>2.4 Why this is not enough</h3><p>Research behind the team’s presentation found three core barriers:</p><ul><li><strong>Complexity:</strong> cashless payment still feels unfamiliar and hard, so people hesitate (Minh Hà, 2024).</li><li><strong>Trust and security:</strong> online fraud is growing, and for an inexperienced user one mistake can feel very costly (Viet Nam News, 2026a); trust strongly shapes digital payment adoption in Viet Nam (Linh &amp; Huyen, 2025).</li><li><strong>No help on the spot:</strong> when something goes wrong there is no one to ask, while real inclusion means older consumers feel able to keep learning and stay in control (RMIT University Vietnam, 2026).</li></ul><h3>2.5 What the team wants to achieve</h3><p>The team aims to give every rider, including those without a smartphone, a simple and supported way to pay, so that more older adults and children ride the bus instead of being driven, especially at rush hour.</p>
+<p class="own">Section author: Khang Tran</p>
+<nav class="pn"><a href="#home">← Overview</a><a href="#problem">Problem →</a></nav></div></div>
+</article>
+<article class="page" id="p-problem" hidden>
+<header class="phead band"><p class="crumb">Dana · Problem</p><h1>Problem and design criteria</h1><p class="lead">What non-tech-savvy riders need, and how ideas were judged.</p></header>
+<div class="band body"><div class="col"><h2 id="3-problem-description">3. Problem Description</h2><p><strong>User needs statement:</strong> A non-tech-savvy Hà Nội resident, such as an older person, needs a simple, trustworthy way to pay for everyday services independently, with help available the moment something goes wrong, because otherwise they must rely on cash, queues or other people, and risk being left behind.</p><p>Today a grandparent must choose between a city app, a chip card, a bank card or an e-wallet, none offering help at the stop, so many ask a relative to drive them by motorbike instead. In the ideal situation, any rider can pay in one step by app, card or cash; a voice guide and a help button are always there; and family members can top up and follow a trip from their own phones, so the rider travels alone with confidence.</p><h3>3.1 Stakeholder Analysis</h3><figure class="tbl"><figcaption>Table 4. Stakeholders, their needs and pain points</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Stakeholder</th><th>Needs</th><th>Pain points</th></tr></thead><tbody><tr><td>Older adults and non-tech-savvy riders</td><td>Simple payment, a cash option, help when stuck, independence.</td><td>Complex apps, fear of scams, no cash for monthly passes (VietnamNet, 2026).</td></tr><tr><td>Children, students and parents</td><td>Safe trips to school; parents want to see that a child arrived.</td><td>No visibility of a child’s trip; children often have no phone.</td></tr><tr><td>Bus operators, drivers and staff (e.g. Transerco)</td><td>Fast boarding, less cash and paper, more riders.</td><td>Riders who cannot pay digitally slow boarding and need help.</td></tr><tr><td>Banks and e-wallet partners (e.g. MoMo)</td><td>New customers, secure transactions.</td><td>Low adoption and high support costs among older users.</td></tr><tr><td>Hà Nội authorities</td><td>High e-ticket uptake, cleaner air, inclusion of all residents.</td><td>Changing older passengers’ habits (Viet Nam News, 2025).</td></tr></tbody></table></div></figure><h3>3.2 Design Criteria</h3><p>Five weighted criteria were developed from the user needs statement. The weights show what matters most to older adults and children, and are used in the decision matrix in Section 4.5.</p><figure class="tbl"><figcaption>Table 5. Design criteria, descriptions, justifications and weights</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Criterion</th><th>Description</th><th>Justification</th><th>Weight</th></tr></thead><tbody><tr><td>Ease of use</td><td>A first-time older rider can pay in one step, with large text, big buttons and spoken guidance.</td><td>The users are older people and children; complexity is the first barrier (Minh Hà, 2024).</td><td>30%</td></tr><tr><td>Inclusion</td><td>Someone without a smartphone, bank account or digital confidence can still pay.</td><td>Cash cannot buy monthly passes any more (VietnamNet, 2026); no rider should be left out.</td><td>25%</td></tr><tr><td>Family support</td><td>Relatives can top up, receive alerts and help remotely.</td><td>Removes the lack of help on the spot (RMIT University Vietnam, 2026) and the reason for driving relatives.</td><td>20%</td></tr><tr><td>Low cost</td><td>Affordable to build and run; nothing extra for riders.</td><td>Public and partner budgets are limited.</td><td>15%</td></tr><tr><td>Boarding speed</td><td>Paying does not slow the bus at the door.</td><td>Slow boarding delays every passenger on the route.</td><td>10%</td></tr></tbody></table></div></figure>
+<p class="own">Section author: Bao An</p>
+<nav class="pn"><a href="#background">← Background</a><a href="#options">Options →</a></nav></div></div>
+</article>
+<article class="page" id="p-options" hidden>
+<header class="phead band"><p class="crumb">Dana · Options</p><h1>Design options and selection</h1><p class="lead">Ten ideas, four options, one weighted matrix, one clear winner.</p></header>
+<div class="band body"><div class="col"><h2 id="4-design-solution-options">4. Design Solution Options</h2><p>In the ideation stage the team brainstormed about ten ideas, including QR payment, smart cards, NFC wristbands for children and face-recognition payment. Each idea was screened with two questions: can a student team realistically prototype it, and is it safe and comfortable for older people and children? Face recognition was dropped early because of its cost and the privacy risks for children. Four options remained.</p><h3>4.1 Design Option 1: App only</h3><p>A simplified payment app with a QR ticket, similar to the city’s Hanoi Transport Ticket app (VietnamNet, 2025). It is cheap to build and update, but it leaves out anyone without a smartphone.</p><h3>4.2 Design Option 2: Card only</h3><p>A contactless tap card for every rider, like the chip cards Hà Nội issues to free-fare passengers (Dtinews, 2026b) and the NAPAS card payments introduced on Vietnamese buses (VTV, 2025b). It is fast and needs no phone, but families cannot see or manage anything.</p><h3>4.3 Design Option 3: Improved cash</h3><p>A better cash system in which drivers or collectors record each cash fare digitally. It is familiar and inclusive, but it is slow, keeps cash handling on the bus, and offers no tracking. It also works against the city’s move away from paper and cash (VietnamNet, 2026).</p><h3>4.4 Design Option 4: Hybrid (app + card + cash)</h3><p>The app, a tap card and cash all connect to one account. Riders who are good with technology use the app; grandparents and children tap a card or pay cash; every payment lands in the same account. It builds on the connected e-ticket system, which already accepts cards, QR codes and e-wallets on the same readers (Lao Dong, 2026).</p><h3>4.5 Design Selection</h3><div class="bars" aria-label="Weighted scores"><div class="bar"><span class="bl">App only</span><span class="bt"><i style="width:54%"></i></span><b>2.70</b></div><div class="bar"><span class="bl">Card only</span><span class="bt"><i style="width:72.00000000000001%"></i></span><b>3.60</b></div><div class="bar"><span class="bl">Improved cash</span><span class="bt"><i style="width:64.00000000000001%"></i></span><b>3.20</b></div><div class="bar win"><span class="bl">Hybrid (Dana)</span><span class="bt"><i style="width:89%"></i></span><b>4.45</b></div><p class="note">Weighted score out of 5. Full matrix in Table 6 below.</p></div><p>Each option was scored from 1 (poor) to 5 (excellent) on every criterion, and each score was multiplied by the criterion’s weight (Table 6).</p><figure class="tbl"><figcaption>Table 6. Weighted decision matrix</figcaption><div class="scroll"><table class="stack matrix"><thead><tr><th>Option</th><th>Ease of use (30%)</th><th>Inclusion (25%)</th><th>Family support (20%)</th><th>Low cost (15%)</th><th>Boarding speed (10%)</th><th>Weighted score</th></tr></thead><tbody><tr><td>App only</td><td>2</td><td>1</td><td>4</td><td>5</td><td>3</td><td>2.70</td></tr><tr><td>Card only</td><td>4</td><td>5</td><td>1</td><td>3</td><td>5</td><td>3.60</td></tr><tr><td>Improved cash</td><td>4</td><td>5</td><td>1</td><td>3</td><td>1</td><td>3.20</td></tr><tr><td>Hybrid (Dana)</td><td>5</td><td>5</td><td>5</td><td>2</td><td>4</td><td>4.45</td></tr></tbody></table></div></figure><p>App only scored lowest (2.70) because it excludes riders without a smartphone. Card only (3.60) is fast, but families cannot see anything. Improved cash (3.20) is familiar but slow, with no tracking. The hybrid scored 4.45, the highest by a clear margin. It is also the most expensive, because both the app and the card system must be built, but it is the only option with top marks on the two criteria users need most, ease of use and inclusion. Even with the Low cost weight doubled, the hybrid still ranks first. The team therefore selected it, and it became <strong>Dana</strong>.</p>
+<p class="own">Section author: Hà Bảo Đại</p>
+<nav class="pn"><a href="#problem">← Problem</a><a href="#design">Design →</a></nav></div></div>
+</article>
+<article class="page" id="p-design" hidden>
+<header class="phead band"><p class="crumb">Dana · Design</p><h1>Detailed design</h1><p class="lead">One account, three ways to pay, five calm screens.</p></header>
+<div class="band body"><div class="col"><h2 id="5-detailed-design">5. Detailed Design</h2><p>Dana is one account with three ways to pay and a family link. The app is the control centre; the Dana card works on the bus readers Hà Nội has already installed; and cash paid to the driver or collector is logged by staff into the same account. Figure 1 shows how the parts connect.</p><figure class="ph"><div class="frame"><span>Image or embed goes here</span></div><figcaption>Figure 1. Dana system overview: app, card and cash linked to one account and to Hà Nội’s e-ticket readers. <mark class="todo">To add: insert system diagram or flowchart</mark></figcaption></figure><h3>5.1 The Dana app</h3><figure class="tbl"><figcaption>Table 7. Dana app screens and key design choices</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Screen</th><th>What it does</th></tr></thead><tbody><tr><td>Log in and sign up</td><td>PIN, Face ID or fingerprint, so no passwords. Three-step sign-up: choose who the account is for (yourself, someone aged 60+, or a child); enter name and phone and confirm the SMS code; choose how to log in. A Call for help button is always visible.</td></tr><tr><td>Home</td><td>Balance at the top and one big orange <strong>PAY</strong> button. One tap opens the QR payment screen; a large “Paid” confirmation follows.</td></tr><tr><td>Wallet</td><td>Balance, top-up, send and receive, and monthly bus or metro passes. <strong>Pay bills</strong> puts electricity, water, internet and phone bills on one screen.</td></tr><tr><td>Profile</td><td>Linked bank cards; link family accounts, share a family wallet and turn on trip tracking.</td></tr><tr><td>Settings</td><td>Text size up to Largest, voice-guide speed, and personal details.</td></tr></tbody></table></div></figure><figure class="ph"><div class="frame"><span>Image or embed goes here</span></div><figcaption>Figure 2. Final Dana app screens: Log in &amp; sign up, Home, Wallet, Profile and Settings. <mark class="todo">To add: insert screenshots from the presentation, slides 17–21</mark></figcaption></figure><h3>5.2 Three ways to pay and the family link</h3><ul><li><strong>App:</strong> show the QR code from the PAY screen; the fare is taken from the balance and an e-ticket or SMS bill follows.</li><li><strong>Card:</strong> for older people or anyone without a smartphone, tap the Dana card on the bus reader; the trip is recorded and a sound or light confirms it.</li><li><strong>Cash:</strong> pay the driver or collector, and staff log it into the account, so a rider who forgets phone and card can still ride.</li><li><strong>Family link:</strong> relatives top up from afar, get an alert with route, fare and time when a child boards, and can follow the trip on a map, or see where a card was last used. Some Hà Nội parents already check their children’s trip history in the city ticket app (The Hanoi Times, n.d.).</li></ul><h3>5.3 Design philosophy</h3><p>Every screen follows research with older adults: large touch targets, high contrast, minimal typing and clear feedback (Gomez-Hernandez et al., 2023). A <strong>Listen</strong> button reads each screen aloud, every button has an icon and a word, and “super app” promotions are left out.</p><h3>5.4 Community concerns and mitigations</h3><figure class="tbl"><figcaption>Table 8. Community concerns and how Dana addresses them</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Concern</th><th>How Dana addresses it</th></tr></thead><tbody><tr><td>“I’ll press the wrong thing and lose money.”</td><td>One PAY button, a large confirmation, and the voice guide reading each step aloud.</td></tr><tr><td>“Scammers target people like me.”</td><td>Few, visible money moves (fares, bills, family top-ups); family can see payments; Dana never asks for a password or code by phone or message.</td></tr><tr><td>“What if I lose my card or phone?”</td><td>Family locks the card from their phone in one tap; the app opens only with the owner’s fingerprint; the money stays in the account.</td></tr><tr><td>“Isn’t tracking my child a privacy risk?”</td><td>Tracking needs consent, and the child sees exactly what the parent will see before linking. Viet Nam’s Personal Data Protection Law took effect on 1 January 2026 (DLA Piper, n.d.) and requires both the child’s and a parent’s consent when information about the private life of a child aged 7 or over is disclosed (EY, 2025).</td></tr><tr><td>“I have no smartphone or no internet.”</td><td>A family member sets up and tops up the account; the rider just taps the card, which works offline on the bus.</td></tr><tr><td>“Is my money safe with a student project?”</td><td>Dana never holds money itself: it runs on a licensed bank or e-wallet partner, because an e-wallet licence needs at least VND 50 billion in charter capital (Tilleke &amp; Gibbins, 2024).</td></tr></tbody></table></div></figure>
+<p class="own">Section author: Minh Khoi</p>
+<nav class="pn"><a href="#options">← Options</a><a href="#prototype">Prototype →</a></nav></div></div>
+</article>
+<article class="page" id="p-prototype" hidden>
+<header class="phead band"><p class="crumb">Dana · Prototype</p><h1>Prototyping and testing</h1><p class="lead">A grandmother, her grandson and two phones: the demo shown live in class.</p></header>
+<div class="band body"><div class="col"><h2 id="6-prototyping">6. Prototyping</h2><h3>6.1 What was prototyped and why</h3><p>The team prototyped the two flows with the highest risk and the most new behaviour: paying for a bus ride, and the family link with trip tracking. Together they test Dana’s core promise that an older rider can travel alone while family stays informed.</p><h3>6.2 How it was built</h3><p>Two interactive web demos were built and presented live in class: a clickable Dana app demo with every main screen, and a 24-step bus-ride demo showing two phones side by side, a grandmother’s and her grandson’s. <mark class="todo">To add: confirm the tools used, e.g. HTML or Figma</mark></p><h3>6.3 What it looks like and what it can do</h3><p>The demo follows Bà Lan, aged 72. She logs in with her fingerprint, sees one big PAY button, and presses Listen to hear the screen. Dana warns her when bus 52 is two stops away. When it arrives she taps PAY, holds her phone to the reader and gets a green tick: “Paid”. She then links her grandson Minh’s account; before he accepts, Minh sees exactly what she will be able to see. At 7:12 Minh taps his student card on bus 19, with no phone; Bà Lan follows the bus on a map and at 7:31 gets a message that he has arrived at school. If Minh loses his card, she locks it in one tap.</p><figure class="ph"><div class="frame"><span>Image or embed goes here</span></div><figcaption>Figure 3. Screens from the interactive app demo and bus-ride demo. <mark class="todo">To add: embed demo link and screenshots</mark></figcaption></figure><h3>6.4 Testing process</h3><p><mark class="todo">To add: Describe who tried the demos (for example classmates, family members, older relatives), how many people, and the tasks they were asked to do. If the demo has not yet been tested with older riders, say so honestly: testing with 30 older riders is the first step of the implementation plan (Section 7).</mark></p><h3>6.5 Results and modifications</h3><figure class="tbl"><figcaption>Table 9. Testing results and resulting modifications</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Finding</th><th>Modification</th></tr></thead><tbody><tr><td><mark class="todo">To add: finding 1</mark></td><td><mark class="todo">To add: change made</mark></td></tr><tr><td><mark class="todo">To add: finding 2</mark></td><td><mark class="todo">To add: change made</mark></td></tr><tr><td><mark class="todo">To add: finding 3</mark></td><td><mark class="todo">To add: change made</mark></td></tr></tbody></table></div></figure><figure class="ph"><div class="frame"><span>Image or embed goes here</span></div><figcaption>Figure 4. User flowchart and demo video of a bus ride paid with Dana and followed by family. <mark class="todo">To add: embed flowchart and video</mark></figcaption></figure>
+<p class="own">Section author: Phuc Khanh</p>
+<nav class="pn"><a href="#design">← Design</a><a href="#plan">Plan &amp; cost →</a></nav></div></div>
+</article>
+<article class="page" id="p-plan" hidden>
+<header class="phead band"><p class="crumb">Dana · Plan &amp; cost</p><h1>Implementation and cost</h1><p class="lead">Build, pilot, grow, hand over: about 5.2 billion đồng (US$197,000) in year one.</p></header>
+<div class="band body"><div class="col"><h2 id="7-implementation-plan">7. Implementation Plan</h2><h3>7.1 Four steps</h3><figure class="tbl"><figcaption>Table 10. Implementation plan</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>Timing</th><th>What happens</th></tr></thead><tbody><tr><td>1. Build</td><td>Months 1⁠–⁠3</td><td>Finish the app, run a security test, test with 30 older riders, and agree the payment partnership.</td></tr><tr><td>2. Pilot</td><td>Months 4⁠–⁠6</td><td>Launch on five busy routes (about 75 buses) that pass hospitals, markets and schools; hand out 3,000 Dana cards.</td></tr><tr><td>3. Grow</td><td>Months 7⁠–⁠12</td><td>If the pilot meets its targets, extend to every bus route, the metro and bill payments.</td></tr><tr><td>4. Hand over</td><td>Year 2</td><td>A long-term partner runs Dana: the city as part of public transport, MoMo as a mini-app, or a bank’s app.</td></tr></tbody></table></div></figure><h3>7.2 Launch and community training</h3><p>Dana meets people where they are: posters and helpers at stops, staff handing out tap cards on the bus, short sessions at ward offices, and family Zalo and Facebook groups. About 150 drivers and staff are trained during the pilot, because they are the first people a passenger asks, and older users get short hands-on classes plus a help line.</p><h3>7.3 Management, maintenance and repair</h3><p>The team maintains the app during the pilot; afterwards the bus operator’s IT team takes over. Lost cards are locked in one tap and replaced, with the balance kept. Because Dana uses the city’s existing readers, it adds no hardware to repair on buses.</p><h3>7.4 Evaluation and ownership</h3><p>Pilot targets are set in advance: weekly card use, helper requests, help-line calls, and a survey asking whether a relative used to drive the rider. Weak results are fixed before growing city-wide. Ward sessions give the community a visible role, and the Year 2 hand-over gives Dana a long-term owner.</p><h2 id="8-cost-analysis">8. Cost Analysis</h2><figure class="tbl"><figcaption>Table 11. Estimated cost of running Dana (exchange rate VND 26,300 to US$1)</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Phase</th><th>What the money pays for</th><th>Cost (VND)</th><th>About US$</th></tr></thead><tbody><tr><td>1. Build (months 1–3)</td><td>A five-person team, a security test, testing with 30 older riders, legal advice on the payment partnership</td><td>634 million</td><td>24,000</td></tr><tr><td>2. Pilot (months 4–6)</td><td>The team, 10 helpers at stops, 3,000 cards, posters, sessions in 10 wards, training for about 150 drivers and staff, a two-person help line, cloud servers</td><td>866 million</td><td>33,000</td></tr><tr><td>3. Grow (months 7–12)</td><td>The team, a four-person help line, 30,000 cards, city-wide marketing, sessions in all 126 wards and communes, training, cloud servers</td><td>3.21 billion</td><td>122,000</td></tr><tr><td>Contingency (10%)</td><td>Price rises and surprises</td><td>471 million</td><td>18,000</td></tr><tr><td><strong>First-year total</strong></td><td></td><td><strong>5.18 billion</strong></td><td><strong>197,000</strong></td></tr><tr><td>Year 2 onwards, per year</td><td>Three-person maintenance team, help line, cloud servers and 10,000 new cards, paid by the partner that takes Dana over</td><td>2.11 billion</td><td>80,000</td></tr></tbody></table></div></figure><p><strong>Where the figures come from:</strong></p><ul><li>Team pay: VND 22.5 million a month per person, the median for a software engineer in Viet Nam (NodeFlair, 2026), plus about 21.5% employer insurance.</li><li>Pilot size: Hà Nội runs 1,925 subsidised buses on 128 subsidised routes (VOV, 2026), about 15 buses a route, so five routes need about 75 buses’ worth of cards and training.</li><li>No new bus readers: the connected e-ticket system already runs on the whole network (Lao Dong, 2026).</li><li>Cards: VND 30,000 each for a printed, transport-grade chip card; basic chip cards cost about EUR 0.32 each in bulk (Shop NFC, n.d.).</li><li>Helpers: VND 6 million a month, a little above Hà Nội’s 2026 minimum wage of VND 5.31 million (ASEAN Briefing, n.d.); help-line staff: VND 9 million (team estimate).</li><li>Building in-house, since an outsourced fintech app costs about US$30,000–100,000 to build alone (TECHVIFY, n.d.). Security test, legal advice, marketing and cloud costs are team estimates.</li></ul><p>Two items are deliberately outside the budget. An e-wallet licence would need at least VND 50 billion in charter capital and level-3 information security (Tilleke &amp; Gibbins, 2024), so Dana runs through a licensed partner. Bus readers are already installed by the city.</p><h3>8.1 Funding and sustainability</h3><p>Riders pay nothing extra; small fees from bill-payment partners cover running costs. The first year needs a city or partner budget, about VND 22 per passenger carried in 2025 (Dtinews, 2026a). Because the voice guide uses AI speech technology, the project could also apply to the National Technology Innovation Fund, which offers up to VND 3 billion per AI project (Viet Nam News, 2026c). At end of life, cards are collected at counters for recycling.</p>
+<p class="own">Section author: Bao Khang · Hà Bảo Đại</p>
+<nav class="pn"><a href="#prototype">← Prototype</a><a href="#outlook">Outlook →</a></nav></div></div>
+</article>
+<article class="page" id="p-outlook" hidden>
+<header class="phead band"><p class="crumb">Dana · Outlook</p><h1>Other considerations and recommendations</h1><p class="lead">Cleaner air, honest limits, and what Hà Nội should do next.</p></header>
+<div class="band body"><div class="col"><h2 id="9-other-considerations">9. Other Considerations</h2><h3>9.1 Triple Bottom Line</h3><ul><li><strong>Environmental:</strong> when a grandparent takes the bus instead of being driven to the market and collected later, up to four motorbike trips disappear, many at the rush-hour peaks (Hai &amp; Kim Oanh, 2013).</li><li><strong>Social:</strong> older adults, children and people with disabilities travel and pay on their own; families worry less.</li><li><strong>Economic:</strong> riders pay nothing extra, operators handle less cash, and payment partners gain customers.</li><li><strong>Cultural:</strong> Dana respects the cash habit of many older Vietnamese and the family’s role in caring for elders, instead of forcing a fully digital change.</li></ul><h3>9.2 Honest limits</h3><p>The team’s evaluation found trade-offs to test in the pilot. Phone wallets hide real card details, so senior and student discounts cannot be applied automatically. A fair rule is still needed for riders with no balance and no cash. Hands-on help may slow boarding at rush hour. Live bill updates and family top-ups need mobile data, although the card works offline.</p><h3>9.3 Journey Map</h3><figure class="tbl"><figcaption>Table 12. Journey map of an older rider, before and with Dana</figcaption><div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Action</th><th>Before Dana</th><th>With Dana</th></tr></thead><tbody><tr><td>Hear</td><td>Learns about Dana at a ward session</td><td>“Too old for this”</td><td>Curious</td></tr><tr><td>Set up</td><td>Family sets up the account and card</td><td>Confused by sign-up</td><td>Supported</td></tr><tr><td>Wait</td><td>Gets an alert two stops before the bus</td><td>Unsure which bus</td><td>Prepared</td></tr><tr><td>Pay</td><td>Taps the card or presses PAY</td><td>Afraid of mistakes</td><td>Calm</td></tr><tr><td>Family</td><td>Grandson’s trip to school is followed</td><td>Worried</td><td>Reassured</td></tr><tr><td>Problem</td><td>Card is lost and locked in one tap</td><td>Panic about money</td><td>In control</td></tr></tbody></table></div></figure><h2 id="10-recommendations">10. Recommendations</h2><ul><li><strong>Link, don’t replace:</strong> the city should let Dana link to its free chip card for passengers over 60, adding the voice guide and family link rather than issuing a second card.</li><li><strong>Fair rule for empty balances:</strong> operators should agree a pay-later option, for example recorded against a citizen ID, for riders with no balance and no cash.</li><li><strong>Community training:</strong> Hà Nội should fund regular digital payment sessions at ward level, open to all residents.</li><li><strong>Further research:</strong> measure how many motorbike trips Dana removes through the pilot survey, and test lowered card readers for wheelchair users and rush-hour boarding times.</li></ul>
+<p class="own">Section author: Bao Khang · Minh Khoi</p>
+<nav class="pn"><a href="#plan">← Plan &amp; cost</a><a href="#references">References →</a></nav></div></div>
+</article>
+<article class="page" id="p-references" hidden>
+<header class="phead band"><p class="crumb">Dana · References</p><h1>References</h1><p class="lead">Sources cited on this website, in APA 7th style.</p></header>
+<div class="band body"><div class="col"><ol class="refs"><li>Al Jazeera. (2025, August 28). Vietnam’s planned petrol scooter ban for Hanoi raises fears for livelihoods. <a href="https://www.aljazeera.com/news/2025/8/28/vietnams-petrol-scooter-ban-for-hanoi-raises-fears-for-livelihoods">https://www.aljazeera.com/news/2025/8/28/vietnams-petrol-scooter-ban-for-hanoi-raises-fears-for-livelihoods</a></li><li>ASEAN Briefing. (n.d.). Vietnam’s regional minimum wage effective from January 1, 2026. Retrieved December 13, 2026, from <a href="https://www.aseanbriefing.com/vietnam-news/vietnams-new-minimum-wage-january-1-2026">https://www.aseanbriefing.com/vietnam-news/vietnams-new-minimum-wage-january-1-2026</a></li><li>DLA Piper. (n.d.). Data protection in Vietnam. Retrieved December 13, 2026, from <a href="https://www.dlapiperdataprotection.com/?c=VN&amp;t=law">https://www.dlapiperdataprotection.com/?c=VN&amp;t=law</a></li><li>Dtinews. (2026a, January 10). Hanoi bus passenger numbers surge. <a href="https://dtinews.dantri.com.vn/print/20260110091024773.htm">https://dtinews.dantri.com.vn/print/20260110091024773.htm</a></li><li>Dtinews. (2026b, July 5). Hanoi issues chip-enabled transport cards for free bus users. <a href="https://dtinews.dantri.com.vn/vietnam-today/hanoi-issues-chip-enabled-transport-cards-for-free-bus-users-20260705171322861.htm">https://dtinews.dantri.com.vn/vietnam-today/hanoi-issues-chip-enabled-transport-cards-for-free-bus-users-20260705171322861.htm</a></li><li>EY. (2025, July). Legal alert: Personal Data Protection Law. <a href="https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/legal-alert-july-2025-personal-data-protection-law">https://www.ey.com/en_vn/technical/tax/tax-and-law-updates/legal-alert-july-2025-personal-data-protection-law</a></li><li>Gomez-Hernandez, M., Ferre, X., Moral, C., &amp; Villalba-Mora, E. (2023). Design guidelines of mobile apps for older adults: Systematic review and thematic analysis. <em>JMIR mHealth and uHealth, 11</em>, e43186. <a href="https://doi.org/10.2196/43186">https://doi.org/10.2196/43186</a></li><li>Hai, C. D., &amp; Kim Oanh, N. T. (2013). Effects of local, regional meteorology and emission sources on mass and compositions of particulate matter in Hanoi. <em>Atmospheric Environment, 78</em>, 105–112. <a href="https://doi.org/10.1016/j.atmosenv.2012.05.006">https://doi.org/10.1016/j.atmosenv.2012.05.006</a></li><li>IQAir. (n.d.). Air quality in Hanoi. Retrieved November 30, 2026, from <a href="https://www.iqair.com/vietnam/ha-noi/hanoi">https://www.iqair.com/vietnam/ha-noi/hanoi</a></li><li>IQAir. (2026). <em>2025 World air quality report</em>. <a href="https://www.iqair.com/world-air-quality-report">https://www.iqair.com/world-air-quality-report</a></li><li>Lao Dong. (2026, June 24). Hanoi operates electronic tickets to connect public transport. <a href="https://news.laodong.vn/xa-hoi/ha-noi-van-hanh-ve-dien-tu-lien-thong-giao-thong-cong-cong-1724083.ldo">https://news.laodong.vn/xa-hoi/ha-noi-van-hanh-ve-dien-tu-lien-thong-giao-thong-cong-cong-1724083.ldo</a></li><li>Linh, T. T., &amp; Huyen, N. T. T. (2025). An extension of Trust and TAM model with TPB in the adoption of digital payment: An empirical study in Vietnam. <em>F1000Research, 14</em>, 127. <a href="https://doi.org/10.12688/f1000research.157763.1">https://doi.org/10.12688/f1000research.157763.1</a></li><li>Minh Hà. (2024, December 2). Không dùng tiền mặt [Cashless payment]. <em>Đại Đoàn Kết</em>. <a href="https://daidoanket.vn/khong-dung-tien-mat-10295675.html">https://daidoanket.vn/khong-dung-tien-mat-10295675.html</a></li><li>Muller, R. A., &amp; Muller, E. A. (2015). <em>Air pollution and cigarette equivalence</em>. Berkeley Earth. <a href="https://berkeleyearth.org/air-pollution-and-cigarette-equivalence">https://berkeleyearth.org/air-pollution-and-cigarette-equivalence</a></li><li>NodeFlair. (2026). Software engineer salary in Vietnam. Retrieved December 13, 2026, from <a href="https://nodeflair.com/salaries/vietnam-software-engineer-salary">https://nodeflair.com/salaries/vietnam-software-engineer-salary</a></li><li>RMIT University Vietnam. (2026, August 3). The hidden psychology behind older consumers’ digital payment choices. <a href="https://www.rmit.edu.vn/news/all-news/2026/aug/the-hidden-psychology-behind-older-consumers-digital-payment-choices">https://www.rmit.edu.vn/news/all-news/2026/aug/the-hidden-psychology-behind-older-consumers-digital-payment-choices</a></li><li>Shop NFC. (n.d.). NFC cards NXP MIFARE Ultralight EV1. Retrieved December 13, 2026, from <a href="https://www.shopnfc.com/en/nfc-cards/144-nfc-cards-nxp-mifare-ultralight-ev1-128-byte.html">https://www.shopnfc.com/en/nfc-cards/144-nfc-cards-nxp-mifare-ultralight-ev1-128-byte.html</a></li><li>TECHVIFY. (n.d.). FinTech app development cost: Max ROI, low investment. Retrieved December 13, 2026, from <a href="https://techvify.com/fintech-app-development-cost">https://techvify.com/fintech-app-development-cost</a></li><li>The Hanoi Times. (n.d.). Highly received by local passengers, e-ticketing shows Hanoi on the way to become a smart city. Retrieved December 13, 2026, from <a href="https://hanoitimes.vn/highly-received-by-local-passengers-e-ticketing-shows-hanoi-on-the-way-to-become-a-smart-city.594517.html">https://hanoitimes.vn/highly-received-by-local-passengers-e-ticketing-shows-hanoi-on-the-way-to-become-a-smart-city.594517.html</a></li><li>Thy An. (2026, October 19). MoMo co-founder calls for simpler, more user-friendly technology. <em>VnExpress International</em>. <a href="https://e.vnexpress.net/news/business/momo-co-founder-calls-for-simpler-more-user-friendly-technology-5134123.html">https://e.vnexpress.net/news/business/momo-co-founder-calls-for-simpler-more-user-friendly-technology-5134123.html</a></li><li>Tilleke &amp; Gibbins. (2024, June 19). Vietnam’s new decree on non-cash payments. <a href="https://www.tilleke.com/insights/vietnams-new-decree-on-non-cash-payments/">https://www.tilleke.com/insights/vietnams-new-decree-on-non-cash-payments/</a></li><li>Tuoi Tre News. (2026, January 27). Vietnam projected to enter aging society within next decade. <a href="https://news.tuoitre.vn/vietnam-projected-to-enter-aging-society-within-next-decade-103260127171216323.htm">https://news.tuoitre.vn/vietnam-projected-to-enter-aging-society-within-next-decade-103260127171216323.htm</a></li><li>U.S. Environmental Protection Agency. (2026, May 5). Health and environmental effects of particulate matter (PM). <a href="https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm">https://www.epa.gov/pm-pollution/health-and-environmental-effects-particulate-matter-pm</a></li><li>Viet Nam News. (2025, May 22). Hà Nội eyes future of urban mobility with unified e-ticketing. <a href="https://vietnamnews.vn/society/1718082/ha-noi-eyes-future-of-urban-mobility-with-unified-e-ticketing.html">https://vietnamnews.vn/society/1718082/ha-noi-eyes-future-of-urban-mobility-with-unified-e-ticketing.html</a></li><li>Viet Nam News. (2026a). Việt Nam accelerates cashless payment push to drive digital finance growth. <a href="https://vietnamnews.vn/economy/1782953/viet-nam-accelerates-cashless-payment-push-to-drive-digital-finance-growth.html">https://vietnamnews.vn/economy/1782953/viet-nam-accelerates-cashless-payment-push-to-drive-digital-finance-growth.html</a></li><li>Viet Nam News. (2026b). Việt Nam targets cashless payment value reaching 30 times GDP by 2030. <a href="https://vietnamnews.vn/economy/1782945/viet-nam-targets-cashless-payment-value-reaching-30-times-gdp-by-2030.html">https://vietnamnews.vn/economy/1782945/viet-nam-targets-cashless-payment-value-reaching-30-times-gdp-by-2030.html</a></li><li>Viet Nam News. (2026c). NATIF offers grants of up to VNĐ3b for AI innovation in 2026. <a href="https://vietnamnews.vn/Sci-Tech/1799549/natif-offers-grants-of-up-to-vnd3b-for-ai-innovation-in-2026.html">https://vietnamnews.vn/Sci-Tech/1799549/natif-offers-grants-of-up-to-vnd3b-for-ai-innovation-in-2026.html</a></li><li>VietnamNet. (2025, July 7). Integrated e-ticketing for Hanoi public transport: A vision for future. <a href="https://vietnamnet.vn/en/integrated-e-ticketing-for-hanoi-public-transport-a-vision-for-future-2418929.html">https://vietnamnet.vn/en/integrated-e-ticketing-for-hanoi-public-transport-a-vision-for-future-2418929.html</a></li><li>VietnamNet. (2026, June 24). Hanoi to scrap paper monthly bus passes from July 1. <a href="https://vietnamnet.vn/en/hanoi-to-scrap-paper-monthly-bus-passes-from-july-1-2528713.html">https://vietnamnet.vn/en/hanoi-to-scrap-paper-monthly-bus-passes-from-july-1-2528713.html</a></li><li>VietnamPlus. (2026, April 11). Cashless payment navigates Vietnam’s hospitals. <a href="https://en.vietnamplus.vn/cashless-payment-navigates-vietnams-hospitals-post340850.vnp">https://en.vietnamplus.vn/cashless-payment-navigates-vietnams-hospitals-post340850.vnp</a></li><li>VnExpress International. (2024, May 22). Restaurants’ refusal to accept digital payments sparks debate. <a href="https://e.vnexpress.net/news/business/economy/restaurants-refusal-to-accept-digital-payments-sparks-debate-4746299.html">https://e.vnexpress.net/news/business/economy/restaurants-refusal-to-accept-digital-payments-sparks-debate-4746299.html</a></li><li>VnExpress International. (2025a, July 16). Hanoi faces uphill battle in phasing out gasoline motorbikes by 2026. <a href="https://e.vnexpress.net/news/news/traffic/hanoi-faces-uphill-battle-in-phasing-out-gasoline-motorbikes-by-2026-4915055.html">https://e.vnexpress.net/news/news/traffic/hanoi-faces-uphill-battle-in-phasing-out-gasoline-motorbikes-by-2026-4915055.html</a></li><li>VnExpress International. (2025b, July 15). How petrol motorbikes drive Hanoi’s air pollution. <a href="https://e.vnexpress.net/news/news/traffic/how-petrol-motorbikes-drive-hanoi-s-air-pollution-4914865.html">https://e.vnexpress.net/news/news/traffic/how-petrol-motorbikes-drive-hanoi-s-air-pollution-4914865.html</a></li><li>VOV. (2026). Hanoi launches 10 electric bus routes from April 1. <em>Voice of Vietnam</em>. <a href="https://english.vov.vn/en/society/hanoi-launches-10-electric-bus-routes-from-april-1-post1280503.vov">https://english.vov.vn/en/society/hanoi-launches-10-electric-bus-routes-from-april-1-post1280503.vov</a></li><li>VTV. (2025a, June 19). Ha Noi buses aim for civilisation, modernity and sustainability. <a href="https://english.vtv.vn/news/ha-noi-buses-aim-for-civilisation-modernity-and-sustainability-20250619114949487.htm">https://english.vtv.vn/news/ha-noi-buses-aim-for-civilisation-modernity-and-sustainability-20250619114949487.htm</a></li><li>VTV. (2025b, September 17). Contactless NAPAS card payment system launched on buses. <a href="https://english.vtv.vn/society/contactless-napas-card-payment-system-launched-on-buses-20251002110550484.htm">https://english.vtv.vn/society/contactless-napas-card-payment-system-launched-on-buses-20251002110550484.htm</a></li><li>World Health Organization. (2021). <em>WHO global air quality guidelines: Particulate matter (PM2.5 and PM10), ozone, nitrogen dioxide, sulfur dioxide and carbon monoxide</em>. <a href="https://iris.who.int/handle/10665/345329">https://iris.who.int/handle/10665/345329</a></li></ol>
+<p class="own">Section author: Hà Bảo Đại</p>
+<nav class="pn"><a href="#outlook">← Outlook</a><a href="#appendices">Appendices →</a></nav></div></div>
+</article>
+<article class="page" id="p-appendices" hidden>
+<header class="phead band"><p class="crumb">Dana · Appendices</p><h1>Supporting documentation</h1><p class="lead">Group charter, minutes, AI use statement and demo notes.</p></header>
+<div class="band body"><div class="col"><h2>Appendix 1: Group Charter</h2><p><mark class="todo">To add: Paste the group charter made in Week 2.</mark></p><h2>Appendix 2: Meeting Minutes</h2><p><mark class="todo">To add: Paste minutes of team meetings: date, attendees, decisions, actions.</mark></p><h2>Appendix 3: Statement of AI Use and Prompt Log</h2><p><strong>Statement of use:</strong> The team used generative AI (Claude, by Anthropic) to help plan the website structure against the template and rubric, find and check sources, and draft and edit text and page design. AI was used to save time on structure and wording; the design decisions, decision matrix, app design, demos, cost estimate and final content come from the team’s own work and presentation, and every source cited was checked by team members.</p><p><strong>Prompt log:</strong> <mark class="todo">To add: Insert screenshots of each prompt and the AI’s response, in order, with dates. Include this conversation and any other AI tools team members used.</mark></p><h2>Appendix 4: Demo and Test Notes</h2><p><mark class="todo">To add: Paste the demo links, the 24-step demo script and full notes from any testing.</mark></p>
+<p class="own">Section author: Hà Bảo Đại</p>
+<nav class="pn"><a href="#references">← References</a></nav></div></div>
+</article>
+</main>
+<style>
+.foot{border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:14px;color:var(--ink2)}
+.foot a{text-decoration:none}.fl{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin-right:6px;color:var(--ink)}
+</style>
+<footer class="foot band"><span><span class="fl"><svg class="ico" width="26" height="26" viewBox="0 0 280 280" aria-hidden="true"><rect width="280" height="280" rx="78" fill="#F2A65A"/><svg x="55" y="55" width="170" height="170" viewBox="0 0 24 24" fill="none" stroke="#22212A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 17v3M16 17v3"/></svg></svg><svg class="word" height="14" viewBox="76 388 410 130" fill="currentColor" role="img" aria-label="Dana"><path transform="translate(66.40 516) scale(0.18)" d="M65 0L65-700L513-700L633-580L633-120L513 0L65 0ZM201-116L446-116L497-167L497-533L446-584L201-584L201-116ZM802.8 0L710.8-92L710.8-206L802.8-298L1055.8-298L1055.8-361L1024.8-392L874.8-392L844.8-361L844.8-333L714.8-333L714.8-390L821.8-498L1078.8-498L1185.8-390L1185.8 0L1066.8 0L1066.8-71L992.8 0L802.8 0ZM865.8-102L983.8-102L1055.8-171L1055.8-204L867.8-204L840.8-177L840.8-127L865.8-102ZM1278.6 0L1278.6-498L1400.6-498L1400.6-415L1483.6-498L1644.6-498L1755.6-387L1755.6 0L1623.6 0L1623.6-351L1589.6-386L1505.6-386L1410.6-290L1410.6 0L1278.6 0ZM1925.3 0L1833.3-92L1833.3-206L1925.3-298L2178.3-298L2178.3-361L2147.3-392L1997.3-392L1967.3-361L1967.3-333L1837.3-333L1837.3-390L1944.3-498L2201.3-498L2308.3-390L2308.3 0L2189.3 0L2189.3-71L2115.3 0L1925.3 0ZM1988.3-102L2106.3-102L2178.3-171L2178.3-204L1990.3-204L1963.3-177L1963.3-127L1988.3-102Z"/></svg></span> Bao Dainasty · team design project, 31265 Communication for IT Professionals</span><span><a href="#references">References</a> · <a href="#appendices">Appendices</a> · Website URL: <mark class="todo">To add: published link</mark></span></footer>
+<script>!function(t,i){"object"==typeof exports&&"undefined"!=typeof module?module.exports=i():"function"==typeof define&&define.amd?define(i):(t="undefined"!=typeof globalThis?globalThis:t||self).Lenis=i()}(this,(function(){"use strict";function clamp(t,i,e){return Math.max(t,Math.min(i,e))}class Animate{constructor(){this.isRunning=!1,this.value=0,this.from=0,this.to=0,this.currentTime=0}advance(t){var i;if(!this.isRunning)return;let e=!1;if(this.duration&&this.easing){this.currentTime+=t;const i=clamp(0,this.currentTime/this.duration,1);e=i>=1;const s=e?1:this.easing(i);this.value=this.from+(this.to-this.from)*s}else this.lerp?(this.value=function damp(t,i,e,s){return function lerp(t,i,e){return(1-e)*t+e*i}(t,i,1-Math.exp(-e*s))}(this.value,this.to,60*this.lerp,t),Math.round(this.value)===this.to&&(this.value=this.to,e=!0)):(this.value=this.to,e=!0);e&&this.stop(),null===(i=this.onUpdate)||void 0===i||i.call(this,this.value,e)}stop(){this.isRunning=!1}fromTo(t,i,{lerp:e,duration:s,easing:o,onStart:n,onUpdate:l}){this.from=this.value=t,this.to=i,this.lerp=e,this.duration=s,this.easing=o,this.currentTime=0,this.isRunning=!0,null==n||n(),this.onUpdate=l}}class Dimensions{constructor(t,i,{autoResize:e=!0,debounce:s=250}={}){this.wrapper=t,this.content=i,this.width=0,this.height=0,this.scrollHeight=0,this.scrollWidth=0,this.resize=()=>{this.onWrapperResize(),this.onContentResize()},this.onWrapperResize=()=>{this.wrapper instanceof Window?(this.width=window.innerWidth,this.height=window.innerHeight):(this.width=this.wrapper.clientWidth,this.height=this.wrapper.clientHeight)},this.onContentResize=()=>{this.wrapper instanceof Window?(this.scrollHeight=this.content.scrollHeight,this.scrollWidth=this.content.scrollWidth):(this.scrollHeight=this.wrapper.scrollHeight,this.scrollWidth=this.wrapper.scrollWidth)},e&&(this.debouncedResize=function debounce(t,i){let e;return function(...s){let o=this;clearTimeout(e),e=setTimeout((()=>{e=void 0,t.apply(o,s)}),i)}}(this.resize,s),this.wrapper instanceof Window?window.addEventListener("resize",this.debouncedResize,!1):(this.wrapperResizeObserver=new ResizeObserver(this.debouncedResize),this.wrapperResizeObserver.observe(this.wrapper)),this.contentResizeObserver=new ResizeObserver(this.debouncedResize),this.contentResizeObserver.observe(this.content)),this.resize()}destroy(){var t,i;null===(t=this.wrapperResizeObserver)||void 0===t||t.disconnect(),null===(i=this.contentResizeObserver)||void 0===i||i.disconnect(),this.wrapper===window&&this.debouncedResize&&window.removeEventListener("resize",this.debouncedResize,!1)}get limit(){return{x:this.scrollWidth-this.width,y:this.scrollHeight-this.height}}}class Emitter{constructor(){this.events={}}emit(t,...i){var e;let s=this.events[t]||[];for(let t=0,o=s.length;t<o;t++)null===(e=s[t])||void 0===e||e.call(s,...i)}on(t,i){var e;return(null===(e=this.events[t])||void 0===e?void 0:e.push(i))||(this.events[t]=[i]),()=>{var e;this.events[t]=null===(e=this.events[t])||void 0===e?void 0:e.filter((t=>i!==t))}}off(t,i){var e;this.events[t]=null===(e=this.events[t])||void 0===e?void 0:e.filter((t=>i!==t))}destroy(){this.events={}}}const t=100/6,i={passive:!1};class VirtualScroll{constructor(e,s={wheelMultiplier:1,touchMultiplier:1}){this.element=e,this.options=s,this.touchStart={x:0,y:0},this.lastDelta={x:0,y:0},this.window={width:0,height:0},this.emitter=new Emitter,this.onTouchStart=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:0,y:0},this.emitter.emit("scroll",{deltaX:0,deltaY:0,event:t})},this.onTouchMove=t=>{const{clientX:i,clientY:e}=t.targetTouches?t.targetTouches[0]:t,s=-(i-this.touchStart.x)*this.options.touchMultiplier,o=-(e-this.touchStart.y)*this.options.touchMultiplier;this.touchStart.x=i,this.touchStart.y=e,this.lastDelta={x:s,y:o},this.emitter.emit("scroll",{deltaX:s,deltaY:o,event:t})},this.onTouchEnd=t=>{this.emitter.emit("scroll",{deltaX:this.lastDelta.x,deltaY:this.lastDelta.y,event:t})},this.onWheel=i=>{let{deltaX:e,deltaY:s,deltaMode:o}=i;e*=1===o?t:2===o?this.window.width:1,s*=1===o?t:2===o?this.window.height:1,e*=this.options.wheelMultiplier,s*=this.options.wheelMultiplier,this.emitter.emit("scroll",{deltaX:e,deltaY:s,event:i})},this.onWindowResize=()=>{this.window={width:window.innerWidth,height:window.innerHeight}},window.addEventListener("resize",this.onWindowResize,!1),this.onWindowResize(),this.element.addEventListener("wheel",this.onWheel,i),this.element.addEventListener("touchstart",this.onTouchStart,i),this.element.addEventListener("touchmove",this.onTouchMove,i),this.element.addEventListener("touchend",this.onTouchEnd,i)}on(t,i){return this.emitter.on(t,i)}destroy(){this.emitter.destroy(),window.removeEventListener("resize",this.onWindowResize,!1),this.element.removeEventListener("wheel",this.onWheel,i),this.element.removeEventListener("touchstart",this.onTouchStart,i),this.element.removeEventListener("touchmove",this.onTouchMove,i),this.element.removeEventListener("touchend",this.onTouchEnd,i)}}return class Lenis{constructor({wrapper:t=window,content:i=document.documentElement,eventsTarget:e=t,smoothWheel:s=!0,syncTouch:o=!1,syncTouchLerp:n=.075,touchInertiaMultiplier:l=35,duration:r,easing:h=(t=>Math.min(1,1.001-Math.pow(2,-10*t))),lerp:a=.1,infinite:c=!1,orientation:u="vertical",gestureOrientation:d="vertical",touchMultiplier:p=1,wheelMultiplier:m=1,autoResize:v=!0,prevent:g,virtualScroll:S,__experimental__naiveDimensions:w=!1}={}){this._isScrolling=!1,this._isStopped=!1,this._isLocked=!1,this._preventNextNativeScrollEvent=!1,this._resetVelocityTimeout=null,this.time=0,this.userData={},this.lastVelocity=0,this.velocity=0,this.direction=0,this.animate=new Animate,this.emitter=new Emitter,this.onPointerDown=t=>{1===t.button&&this.reset()},this.onVirtualScroll=t=>{if("function"==typeof this.options.virtualScroll&&!1===this.options.virtualScroll(t))return;const{deltaX:i,deltaY:e,event:s}=t;if(this.emitter.emit("virtual-scroll",{deltaX:i,deltaY:e,event:s}),s.ctrlKey)return;const o=s.type.includes("touch"),n=s.type.includes("wheel");this.isTouching="touchstart"===s.type||"touchmove"===s.type;if(this.options.syncTouch&&o&&"touchstart"===s.type&&!this.isStopped&&!this.isLocked)return void this.reset();const l=0===i&&0===e,r="vertical"===this.options.gestureOrientation&&0===e||"horizontal"===this.options.gestureOrientation&&0===i;if(l||r)return;let h=s.composedPath();h=h.slice(0,h.indexOf(this.rootElement));const a=this.options.prevent;if(h.find((t=>{var i,e,s,l,r;return t instanceof HTMLElement&&("function"==typeof a&&(null==a?void 0:a(t))||(null===(i=t.hasAttribute)||void 0===i?void 0:i.call(t,"data-lenis-prevent"))||o&&(null===(e=t.hasAttribute)||void 0===e?void 0:e.call(t,"data-lenis-prevent-touch"))||n&&(null===(s=t.hasAttribute)||void 0===s?void 0:s.call(t,"data-lenis-prevent-wheel"))||(null===(l=t.classList)||void 0===l?void 0:l.contains("lenis"))&&!(null===(r=t.classList)||void 0===r?void 0:r.contains("lenis-stopped")))})))return;if(this.isStopped||this.isLocked)return void s.preventDefault();if(!(this.options.syncTouch&&o||this.options.smoothWheel&&n))return this.isScrolling="native",void this.animate.stop();s.preventDefault();let c=e;"both"===this.options.gestureOrientation?c=Math.abs(e)>Math.abs(i)?e:i:"horizontal"===this.options.gestureOrientation&&(c=i);const u=o&&this.options.syncTouch,d=o&&"touchend"===s.type&&Math.abs(c)>5;d&&(c=this.velocity*this.options.touchInertiaMultiplier),this.scrollTo(this.targetScroll+c,Object.assign({programmatic:!1},u?{lerp:d?this.options.syncTouchLerp:1}:{lerp:this.options.lerp,duration:this.options.duration,easing:this.options.easing}))},this.onNativeScroll=()=>{if(null!==this._resetVelocityTimeout&&(clearTimeout(this._resetVelocityTimeout),this._resetVelocityTimeout=null),this._preventNextNativeScrollEvent)this._preventNextNativeScrollEvent=!1;else if(!1===this.isScrolling||"native"===this.isScrolling){const t=this.animatedScroll;this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity,this.velocity=this.animatedScroll-t,this.direction=Math.sign(this.animatedScroll-t),this.isScrolling="native",this.emit(),0!==this.velocity&&(this._resetVelocityTimeout=setTimeout((()=>{this.lastVelocity=this.velocity,this.velocity=0,this.isScrolling=!1,this.emit()}),400))}},window.lenisVersion="1.1.13",t&&t!==document.documentElement&&t!==document.body||(t=window),this.options={wrapper:t,content:i,eventsTarget:e,smoothWheel:s,syncTouch:o,syncTouchLerp:n,touchInertiaMultiplier:l,duration:r,easing:h,lerp:a,infinite:c,gestureOrientation:d,orientation:u,touchMultiplier:p,wheelMultiplier:m,autoResize:v,prevent:g,virtualScroll:S,__experimental__naiveDimensions:w},this.dimensions=new Dimensions(t,i,{autoResize:v}),this.updateClassName(),this.targetScroll=this.animatedScroll=this.actualScroll,this.options.wrapper.addEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.addEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll=new VirtualScroll(e,{touchMultiplier:p,wheelMultiplier:m}),this.virtualScroll.on("scroll",this.onVirtualScroll)}destroy(){this.emitter.destroy(),this.options.wrapper.removeEventListener("scroll",this.onNativeScroll,!1),this.options.wrapper.removeEventListener("pointerdown",this.onPointerDown,!1),this.virtualScroll.destroy(),this.dimensions.destroy(),this.cleanUpClassName()}on(t,i){return this.emitter.on(t,i)}off(t,i){return this.emitter.off(t,i)}setScroll(t){this.isHorizontal?this.rootElement.scrollLeft=t:this.rootElement.scrollTop=t}resize(){this.dimensions.resize(),this.animatedScroll=this.targetScroll=this.actualScroll,this.emit()}emit(){this.emitter.emit("scroll",this)}reset(){this.isLocked=!1,this.isScrolling=!1,this.animatedScroll=this.targetScroll=this.actualScroll,this.lastVelocity=this.velocity=0,this.animate.stop()}start(){this.isStopped&&(this.isStopped=!1,this.reset())}stop(){this.isStopped||(this.isStopped=!0,this.animate.stop(),this.reset())}raf(t){const i=t-(this.time||t);this.time=t,this.animate.advance(.001*i)}scrollTo(t,{offset:i=0,immediate:e=!1,lock:s=!1,duration:o=this.options.duration,easing:n=this.options.easing,lerp:l=this.options.lerp,onStart:r,onComplete:h,force:a=!1,programmatic:c=!0,userData:u}={}){if(!this.isStopped&&!this.isLocked||a){if("string"==typeof t&&["top","left","start"].includes(t))t=0;else if("string"==typeof t&&["bottom","right","end"].includes(t))t=this.limit;else{let e;if("string"==typeof t?e=document.querySelector(t):t instanceof HTMLElement&&(null==t?void 0:t.nodeType)&&(e=t),e){if(this.options.wrapper!==window){const t=this.rootElement.getBoundingClientRect();i-=this.isHorizontal?t.left:t.top}const s=e.getBoundingClientRect();t=(this.isHorizontal?s.left:s.top)+this.animatedScroll}}if("number"==typeof t){if(t+=i,t=Math.round(t),this.options.infinite?c&&(this.targetScroll=this.animatedScroll=this.scroll):t=clamp(0,t,this.limit),t===this.targetScroll)return null==r||r(this),void(null==h||h(this));if(this.userData=null!=u?u:{},e)return this.animatedScroll=this.targetScroll=t,this.setScroll(this.scroll),this.reset(),this.preventNextNativeScrollEvent(),this.emit(),null==h||h(this),void(this.userData={});c||(this.targetScroll=t),this.animate.fromTo(this.animatedScroll,t,{duration:o,easing:n,lerp:l,onStart:()=>{s&&(this.isLocked=!0),this.isScrolling="smooth",null==r||r(this)},onUpdate:(t,i)=>{this.isScrolling="smooth",this.lastVelocity=this.velocity,this.velocity=t-this.animatedScroll,this.direction=Math.sign(this.velocity),this.animatedScroll=t,this.setScroll(this.scroll),c&&(this.targetScroll=t),i||this.emit(),i&&(this.reset(),this.emit(),null==h||h(this),this.userData={},this.preventNextNativeScrollEvent())}})}}}preventNextNativeScrollEvent(){this._preventNextNativeScrollEvent=!0,requestAnimationFrame((()=>{this._preventNextNativeScrollEvent=!1}))}get rootElement(){return this.options.wrapper===window?document.documentElement:this.options.wrapper}get limit(){return this.options.__experimental__naiveDimensions?this.isHorizontal?this.rootElement.scrollWidth-this.rootElement.clientWidth:this.rootElement.scrollHeight-this.rootElement.clientHeight:this.dimensions.limit[this.isHorizontal?"x":"y"]}get isHorizontal(){return"horizontal"===this.options.orientation}get actualScroll(){return this.isHorizontal?this.rootElement.scrollLeft:this.rootElement.scrollTop}get scroll(){return this.options.infinite?function modulo(t,i){return(t%i+i)%i}(this.animatedScroll,this.limit):this.animatedScroll}get progress(){return 0===this.limit?1:this.scroll/this.limit}get isScrolling(){return this._isScrolling}set isScrolling(t){this._isScrolling!==t&&(this._isScrolling=t,this.updateClassName())}get isStopped(){return this._isStopped}set isStopped(t){this._isStopped!==t&&(this._isStopped=t,this.updateClassName())}get isLocked(){return this._isLocked}set isLocked(t){this._isLocked!==t&&(this._isLocked=t,this.updateClassName())}get isSmooth(){return"smooth"===this.isScrolling}get className(){let t="lenis";return this.isStopped&&(t+=" lenis-stopped"),this.isLocked&&(t+=" lenis-locked"),this.isScrolling&&(t+=" lenis-scrolling"),"smooth"===this.isScrolling&&(t+=" lenis-smooth"),t}updateClassName(){this.cleanUpClassName(),this.rootElement.className=`${this.rootElement.className} ${this.className}`.trim()}cleanUpClassName(){this.rootElement.className=this.rootElement.className.replace(/lenis(-\w+)?/g,"").trim()}}}));
+
+</script>
+<script>
+{
+const ids=["home","background","problem","options","design","prototype","plan","outlook","references","appendices"];
+const links=[...document.querySelectorAll('#nav a')];
+function show(){
+  let h=location.hash.slice(1), target=null;
+  if(!ids.includes(h)){const el=h&&document.getElementById(h);const pg=el&&el.closest('.page');if(pg){target=el;h=pg.id.slice(2)}else h='home'}
+  for(const id of ids)document.getElementById('p-'+id).hidden=id!==h;
+  links.forEach(a=>a.getAttribute('href')==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const cur=links.find(a=>a.getAttribute('aria-current'));if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(target)target.scrollIntoView();else if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true,force:true});else window.scrollTo(0,0);
+  document.title='Dana transit payment';
+}
+window.addEventListener('hashchange',show);show();
+}
+
+
+{
+const cv=document.getElementById('bgcv'),ctx=cv.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),lerp=(a,b,t)=>a+(b-a)*t,mod=(a,n)=>((a%n)+n)%n;
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const TAU=Math.PI*2,FONT='"Space Grotesk",Inter,sans-serif',SANS='Inter,system-ui,sans-serif';
+let W=0,H=0,DPR=1;const C={};
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);
+function readCols(){for(const k of ['ink','ink2','or','bg','ort']){probe.style.color=`var(--${k})`;C[k]=getComputedStyle(probe).color}}
+const A=a=>{ctx.globalAlpha=clamp(a)};
+const dot=(x,y,r)=>{ctx.beginPath();ctx.arc(x,y,Math.max(.1,r),0,TAU);ctx.fill()};
+const txt=(s,x,y,size,col,al,align,weight,font)=>{ctx.font=`${weight||600} ${size}px ${font||SANS}`;ctx.textAlign=align||'left';ctx.fillStyle=col;A(al);ctx.fillText(s,x,y)};
+const rrect=(x,y,w,h,r)=>{ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()};
+
+const scenes={
+// Overview · Clear the air: a haze of PM2.5 particles; the pointer fans it away, scrolling clears it and the AQI falls
+home(){
+  const r=rnd(5),N=Math.round(Math.min(1000,W*H/1000)),P=[];
+  for(let i=0;i<N;i++)P.push({x:r()*W,y:r()*H,vx:0,vy:0,r:.6+r()**2*3.4,a:.2+r()*.55,ph:r()*TAU,k:r()});
+  const R=160,R2=R*R;
+  return s=>{
+    const clr=ease(s.p);
+    const g=ctx.createRadialGradient(W*.8,H*.2,0,W*.8,H*.2,Math.max(W,H)*.6);
+    g.addColorStop(0,C.or);g.addColorStop(1,'rgba(0,0,0,0)');A(.1+.35*clr);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.fillStyle=C.ink;
+    for(const q of P){
+      const f=clamp((q.k-clr*.93)/.07);if(f<=0)continue;
+      q.vx+=Math.cos(s.t*.21+q.ph)*.018;q.vy+=Math.sin(s.t*.17+q.ph*1.3)*.018-.003;
+      if(s.mon){const dx=q.x-s.mx,dy=q.y-s.my,d2=dx*dx+dy*dy;if(d2<R2){const d=Math.sqrt(d2)||1,k=(1-d/R)*1.8;q.vx+=dx/d*k;q.vy+=dy/d*k}}
+      q.vx*=.93;q.vy*=.93;q.x+=q.vx*s.k;q.y+=q.vy*s.k;
+      if(q.x<-12)q.x+=W+24;else if(q.x>W+12)q.x-=W+24;if(q.y<-12)q.y+=H+24;else if(q.y>H+12)q.y-=H+24;
+      A(q.a*f);dot(q.x,q.y,q.r)}
+    const aqi=Math.round(193-169*clr),cat=aqi>150?'Unhealthy':aqi>100?'Unhealthy for sensitive groups':aqi>50?'Moderate':'Good';
+    const dc=aqi>150?'#d6453d':aqi>100?'#ef8a3c':aqi>50?'#e3bb2f':'#3fa66a';
+    txt(String(aqi),W-28,H-62,64,C.ink,.95,'right',600,FONT);
+    txt('US AQI · '+cat,W-28,H-36,14,C.ink,.9,'right');ctx.fillStyle=dc;A(1);ctx.font=`600 14px ${SANS}`;dot(W-36-ctx.measureText('US AQI · '+cat).width,H-41,5);
+    txt('Move the pointer to clear the air',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Background · Rush-hour clock: a 24-hour ring of PM2.5 with morning and evening peaks; scroll moves the hand, hover scrubs it; traffic trails follow the level
+background(){
+  const R=Math.min(W*.2,H*.3),cx=W>760?W-R*1.75:W*.5,cy=H*.46,r=rnd(8);const cl=x=>clamp(x,70,W-70);
+  const raw=h=>.22+.78*Math.exp(-((h-7.5)**2)/1.3)+.9*Math.exp(-((h-18.5)**2)/1.5)+.08*Math.sin(h/24*TAU*3);
+  let mx=0;for(let h=0;h<24;h+=.1)mx=Math.max(mx,raw(h));const pm=h=>raw(mod(h,24))/mx;
+  const lanes=[0,1,2,3].map(i=>H-28-i*22),cars=Array.from({length:150},(_,i)=>({l:i%4,x:r()*W,sp:1.6+r()*1.6,k:r()}));
+  let hand=0;
+  return s=>{
+    let tgt=s.p*24;
+    if(s.mon){const dx=s.mx-cx,dy=s.my-cy,d=Math.hypot(dx,dy);if(d<R*1.2&&d>R*.25)tgt=mod(Math.atan2(dx,-dy)/TAU*24,24)}
+    const df=mod(tgt-hand+12,24)-12;hand=mod(hand+df*(1-Math.exp(-s.dt*6)),24);
+    const lv=pm(hand),ang=h=>h/24*TAU-Math.PI/2;
+    ctx.strokeStyle=C.ink;ctx.lineWidth=1;A(.25);ctx.beginPath();ctx.arc(cx,cy,R*.5,0,TAU);ctx.stroke();ctx.beginPath();ctx.arc(cx,cy,R*1.02,0,TAU);ctx.stroke();
+    for(let h=0;h<24;h++){const a=ang(h),big=h%6===0;A(big?.7:.35);ctx.lineWidth=big?2.5:1.2;ctx.beginPath();ctx.moveTo(cx+Math.cos(a)*R*1.05,cy+Math.sin(a)*R*1.05);ctx.lineTo(cx+Math.cos(a)*R*(big?1.13:1.09),cy+Math.sin(a)*R*(big?1.13:1.09));ctx.stroke();
+      if(big)txt(String(h).padStart(2,'0')+':00',cl(cx+Math.cos(a)*R*1.27),cy+Math.sin(a)*R*1.27+5,13,C.ink,.8,'center')}
+    ctx.beginPath();for(let k=0;k<=240;k++){const h=k/10,a=ang(h),rr=R*(.5+.5*pm(h));k?ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr):ctx.moveTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}ctx.closePath();
+    ctx.fillStyle=C.or;A(.16);ctx.fill();ctx.strokeStyle=C.or;A(.95);ctx.lineWidth=2.5;ctx.stroke();
+    for(const [h,l] of [[7.5,'7–8 am rush'],[18.5,'6–7 pm rush']]){const a=ang(h);txt(l,cl(cx+Math.cos(a)*R*1.42),cy+Math.sin(a)*R*1.42+4,13,C.ort,.95,'center')}
+    const a=ang(hand),rr=R*(.5+.5*lv);ctx.strokeStyle=C.ink;A(.85);ctx.lineWidth=3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr);ctx.stroke();
+    ctx.fillStyle=C.or;A(.25);dot(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,9+14*lv);A(1);dot(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,7);ctx.fillStyle=C.ink;dot(cx,cy,5);
+    const hh=Math.floor(hand),mm=Math.floor((hand-hh)*60/5)*5;
+    txt(`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`,cx,cy+R*.22,30,C.ink,.95,'center',600,FONT);
+    txt(lv>.7?'Rush hour · PM2.5 high':lv>.4?'PM2.5 rising':'PM2.5 lower',cx,cy+R*.22+22,13,C.ink2,.95,'center');
+    const active=25+lv*125;ctx.lineCap='round';
+    for(let i=0;i<cars.length;i++){const c=cars[i],on=i<active?1:clamp(1-(i-active)/10);const dir=c.l%2?-1:1;c.x+=dir*c.sp*(.5+lv)*s.k;if(c.x>W+30)c.x=-30;if(c.x<-30)c.x=W+30;
+      if(on<=0)continue;const y=lanes[c.l],len=10+18*c.sp*(.5+lv);ctx.strokeStyle=dir>0?C.or:C.ink;A(.55*on);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(c.x-dir*len,y);ctx.lineTo(c.x,y);ctx.stroke()}
+    txt('Hover the clock to scrub the day',cx,cy+R*1.62,13,C.ink2,.9,'center',500)};
+},
+// Problem · Barriers: riders stream towards a wall with four closed gates; scrolling opens them one by one and the crowd flows through
+problem(){
+  const bx=W>760?W*.7:W*.62,gates=['Complexity','Trust & security','No help on the spot','Cash not accepted'].map((n,i)=>({n,y:H*(.2+i*.2),o:0}));
+  const gh=Math.min(70,H*.08),r=rnd(4),P=Array.from({length:240},()=>({x:r()*bx*.92,y:H*(.08+r()*.88),vx:0,vy:0,g:(r()*4)|0,done:0,sp:.8+r()*.6}));
+  let passed=0;
+  return s=>{
+    gates.forEach((g,i)=>{g.o=lerp(g.o,s.p>.12+i*.19?1:0,1-Math.exp(-s.dt*5))});
+    const open=gates.map(g=>g.o>.6);
+    ctx.strokeStyle=C.ink;ctx.lineCap='round';ctx.lineWidth=6;A(.55);ctx.beginPath();let y0=0;
+    for(const g of gates){ctx.moveTo(bx,y0);ctx.lineTo(bx,g.y-gh/2);y0=g.y+gh/2}ctx.moveTo(bx,y0);ctx.lineTo(bx,H);ctx.stroke();
+    gates.forEach(g=>{const an=g.o*Math.PI*.45;ctx.strokeStyle=g.o>.6?C.or:C.ink;A(.9);ctx.lineWidth=5;
+      ctx.beginPath();ctx.moveTo(bx,g.y-gh/2);ctx.lineTo(bx+Math.sin(an)*gh/2,g.y-gh/2+Math.cos(an)*gh/2);ctx.moveTo(bx,g.y+gh/2);ctx.lineTo(bx+Math.sin(an)*gh/2,g.y+gh/2-Math.cos(an)*gh/2);ctx.stroke();
+      txt(g.n,bx+18+gh*.3,g.y+5,13,g.o>.6?C.ort:C.ink,.95,'left',600)});
+    for(const q of P){
+      if(!q.done){let best=-1,bd=1e9;gates.forEach((g,i)=>{if(open[i]){const d=Math.abs(g.y-q.y);if(d<bd){bd=d;best=i}}});if(best>=0)q.g=best;
+        const gy=gates[q.g].y;q.vx+=(q.sp*2.6-q.vx)*.06;if(q.x>bx-360)q.vy+=(gy-q.y)*.003;
+        if(q.x>bx-10&&q.x<bx+6&&(!open[q.g]||Math.abs(q.y-gy)>gh/2-4)){q.x=bx-10-Math.random()*3;q.vx=-.25}
+        if(q.x>bx+6)q.done=1}
+      else{q.vx+=(4.5-q.vx)*.05;if(q.x>W+10){q.x=-20-Math.random()*160;q.y=H*(.08+Math.random()*.88);q.done=0;q.vx=0;passed++}}
+      q.vy+=(Math.random()-.5)*.25;
+      if(s.mon){const dx=q.x-s.mx,dy=q.y-s.my,d2=dx*dx+dy*dy;if(d2<10000){const d=Math.sqrt(d2)||1;q.vx+=dx/d*.9;q.vy+=dy/d*.9}}
+      q.vy*=.9;q.x+=q.vx*s.k;q.y+=q.vy*s.k;
+      ctx.fillStyle=q.done?C.or:C.ink;A(q.done?.85:.5);dot(q.x,q.y,q.done?3.2:2.6)}
+    txt(`Riders through: ${passed}`,W-28,H-22,14,C.ink,.9,'right',600)};
+},
+// Options · Decision towers: each option's weighted score built from five criterion blocks in 3D; the pointer turns the view
+options(){
+  const crit=['Ease of use','Inclusion','Family support','Low cost','Boarding speed'],w=[.3,.25,.2,.15,.1];
+  const opts=[['App only',[2,1,4,5,3]],['Card only',[4,5,1,3,5]],['Improved cash',[4,5,1,3,1]],['Hybrid (Dana)',[5,5,5,2,4]]];
+  const unit=Math.min(H*.5,W*.42)/4.45,bw=Math.max(34,Math.min(78,W*.05)),ox=W>760?W*.6:W*.5,oy=H*.78;let yaw=.5;
+  const P=(x,y,z)=>{const c=Math.cos(yaw),sn=Math.sin(yaw),X=x*c-z*sn,Z=x*sn+z*c;return [ox+X,oy-y+Z*.45,Z]};
+  const face=(pts,col,al)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=col;A(al);ctx.fill();ctx.strokeStyle=C.bg;A(al*.9);ctx.lineWidth=1;ctx.stroke()};
+  return s=>{
+    yaw=lerp(yaw,s.mon?.5+(s.mx/W-.5)*1.1:.5+Math.sin(s.t*.18)*.22,1-Math.exp(-s.dt*3));
+    ctx.strokeStyle=C.ink;ctx.lineWidth=1;A(.12);for(let i=-6;i<=6;i++){let a=P(i*bw*.8,0,-6*bw*.8),b=P(i*bw*.8,0,6*bw*.8);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();a=P(-6*bw*.8,0,i*bw*.8);b=P(6*bw*.8,0,i*bw*.8);ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+    const T=opts.map(([n,sc],i)=>({n,sc,i,x:(i-1.5)*bw*2.3,z:0})).map(t=>({...t,d:P(t.x,0,t.z)[2]})).sort((a,b)=>a.d-b.d);
+    for(const t of T){const hyb=t.i===3,col=hyb?C.or:C.ink,h=bw/2;let y=0,tot=0;
+      t.sc.forEach((v,j)=>{const g=ease(clamp(s.p*1.9-(t.i*.12+j*.11)));const hg=v*w[j]*unit*g;if(hg<.5)return;tot+=v*w[j]*g;
+        const x0=t.x-h,x1=t.x+h,z0=-h,z1=h,y1=y+hg,c=[[x0,y,z0],[x1,y,z0],[x1,y,z1],[x0,y,z1],[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]].map(p=>P(...p));
+        const sn=Math.sin(yaw),cs=Math.cos(yaw),shade=1-j*.1;
+        if(-sn*0+cs>0)face([c[3],c[2],c[6],c[7]],col,(hyb?.7:.28)*shade);if(-cs<-1)0;
+        if(sn>0)face([c[1],c[2],c[6],c[5]],col,(hyb?.5:.18)*shade);else face([c[0],c[3],c[7],c[4]],col,(hyb?.5:.18)*shade);
+        face([c[4],c[5],c[6],c[7]],col,(hyb?.95:.4)*shade);
+        if(hyb&&g>.9){const m=P(t.x+h,y+hg/2,h);txt(crit[j],m[0]+12,m[1]+4,12.5,C.ink,.75,'left',500)}
+        y=y1});
+      const top=P(t.x,y,0),base=P(t.x,0,h);
+      txt(tot.toFixed(2),top[0],top[1]-14,hyb?24:18,hyb?C.ort:C.ink,.95,'center',600,FONT);
+      txt(t.n,base[0],base[1]+26,13,hyb?C.ort:C.ink,.95,'center',600)}
+    txt('Each block = one criterion × its weight · move the pointer to turn',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Design · Tap field: a dot matrix that ripples under the pointer; scrolling taps "PAY", the dots spell PAID and the voice guide's wave runs through
+design(){
+  const sp=18,cols=Math.ceil(W/sp)+1,rows=Math.ceil(H/sp)+1,n=cols*rows,X=new Float32Array(n),Y=new Float32Array(n),M=new Uint8Array(n);
+  for(let i=0;i<n;i++){X[i]=(i%cols)*sp+((i/cols|0)%2?sp/2:0);Y[i]=(i/cols|0)*sp}
+  const gx=W>760?W*.72:W*.5,gy=H*.42,fs=Math.min(H*.34,W*(W>760?.17:.24));
+  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+  o.font=`700 ${fs}px ${FONT}`;o.textAlign='center';o.textBaseline='middle';o.fillText('PAID',gx,gy);
+  o.lineWidth=fs*.13;o.lineCap='round';o.lineJoin='round';o.beginPath();o.moveTo(gx-fs*.35,gy+fs*.75);o.lineTo(gx-fs*.1,gy+fs*1);o.lineTo(gx+fs*.4,gy+fs*.5);o.stroke();
+  const im=o.getImageData(0,0,W,H).data;for(let i=0;i<n;i++){const x=X[i]|0,y=Y[i]|0;if(x>=0&&y>=0&&x<W&&y<H&&im[(y*W+x)*4+3]>100)M[i]=1}
+  const rip=[];let lx=-1e4,ly=-1e4,lastP=0,glyph=0;
+  return s=>{
+    if(s.mon&&Math.hypot(s.mx-lx,s.my-ly)>36){rip.push({x:s.mx,y:s.my,t:s.t,a:.9});lx=s.mx;ly=s.my;if(rip.length>14)rip.shift()}
+    for(const th of [.3,.45,.6])if((lastP<th)!==(s.p<th))rip.push({x:gx,y:gy,t:s.t,a:1.6});lastP=s.p;
+    for(let i=rip.length-1;i>=0;i--)if(s.t-rip[i].t>3)rip.splice(i,1);
+    glyph=lerp(glyph,s.p>.45?1:0,1-Math.exp(-s.dt*3));const voice=.25+.75*ease(clamp((s.p-.5)/.25)),vy=H*.86;
+    for(let pass=0;pass<2;pass++){ctx.fillStyle=pass?C.or:C.ink;
+      for(let i=0;i<n;i++){const x=X[i],y=Y[i];let a=0;
+        for(const q of rip){const age=s.t-q.t,d=Math.hypot(x-q.x,y-q.y),f=Math.abs(d-age*300);if(f<70)a+=q.a*(1-f/70)*Math.exp(-age*1.3)}
+        const wy=vy+Math.sin(x*.018-s.t*3.2)*44*voice*Math.sin(x*.004+s.t*.6),wv=Math.exp(-((y-wy)**2)/260)*voice;
+        const gm=M[i]*glyph,hot=gm>.3||a>.35||wv>.55;if(hot!==!!pass)continue;
+        A(.14+.7*Math.min(1,a+wv)+gm*.75);dot(x,y,1+2.2*Math.min(1.4,a)+1.6*wv+gm*2.4)}}
+    txt('Move the pointer across the dots',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Prototype · Carousel: the five Dana screens orbit in 3D and sharpen from rough sketch to final design as you scroll
+prototype(){
+  const names=['Log in','Home','Wallet','Profile','Settings'];let rot=0;
+  const card=(nm,k,t,i)=>{const j=(a)=>Math.sin(t*9+i*3+a)*k*3.5;
+    ctx.setLineDash(k>.45?[7,6]:[]);ctx.strokeStyle=C.ink;ctx.lineWidth=2.2;A(.9);rrect(-75+j(1),-150+j(2),150,300,24);ctx.stroke();
+    ctx.fillStyle=C.bg;A(.5*(1-k));ctx.fill();
+    txt(nm,-58+j(3),-118,15,C.ink,.9,'left',600,FONT);
+    ctx.lineWidth=2;ctx.strokeStyle=C.ink;
+    const bar=(y,w,f)=>{A(.85);rrect(-58+j(y),y,w,12,6);f&&k<.5?(ctx.fillStyle=C.ink,A(.25),ctx.fill()):ctx.stroke()};
+    if(nm==='Home'){txt('85,000 đ',-58,-80,20,C.ink,.9,'left',700,FONT);ctx.beginPath();ctx.arc(j(4),10,46,0,TAU);if(k<.5){ctx.fillStyle=C.or;A(.95);ctx.fill();txt('PAY',0,18,22,C.bg,1,'center',700,FONT)}else{A(.8);ctx.stroke()}bar(95,116,1)}
+    else if(nm==='Log in'){for(let d=0;d<6;d++){ctx.beginPath();ctx.arc(-45+d*18+j(d),-40,5,0,TAU);k<.5?(ctx.fillStyle=C.ink,A(.8),ctx.fill()):(A(.8),ctx.stroke())}
+      ctx.beginPath();ctx.arc(j(5),40,28,0,TAU);A(.8);ctx.stroke();bar(100,116,1)}
+    else if(nm==='Wallet'){for(let r=0;r<4;r++)bar(-80+r*36,r%2?80:116,r===0);ctx.beginPath();ctx.arc(-40,90,14,0,TAU);k<.5?(ctx.fillStyle=C.or,A(.9),ctx.fill()):(A(.8),ctx.stroke());bar(84,60,0)}
+    else if(nm==='Profile'){ctx.beginPath();ctx.arc(j(2),-55,26,0,TAU);A(.8);ctx.stroke();for(let r=0;r<3;r++)bar(0+r*34,116-r*20,r===1)}
+    else{for(let r=0;r<4;r++){bar(-80+r*40,70,0);rrect(30,-80+r*40,30,14,7);if(k<.5&&r%2===0){ctx.fillStyle=C.or;A(.9);ctx.fill()}else{A(.8);ctx.stroke()}}}
+    ctx.setLineDash([])};
+  return s=>{
+    rot=lerp(rot,s.p*TAU*1.2+(s.mon?(s.mx/W-.5)*1.4:0)+s.t*.06,1-Math.exp(-s.dt*3.5));
+    const k=1-ease(clamp(s.p*1.5)),cx=W*.5,cy=H*.52,RX=Math.min(W*.4,620);
+    const L=names.map((nm,i)=>{const a=rot+i*TAU/5;return {nm,i,x:cx+Math.sin(a)*RX,z:Math.cos(a),sq:.35+.65*Math.abs(Math.cos(a))}}).sort((a,b)=>a.z-b.z);
+    for(const c of L){const sc=(.55+.45*(c.z+1)/2)*Math.min(1,H/760);ctx.save();ctx.translate(c.x,cy+(1-c.z)*-18);ctx.scale(sc*c.sq,sc);ctx.globalAlpha=1;
+      const al=.3+.7*(c.z+1)/2;ctx.save();card(c.nm,k,s.t,c.i);ctx.restore();ctx.restore();ctx.globalAlpha=1;void al}
+    const v=k>.75?'Prototype version 1 · paper sketch':k>.4?'Prototype version 2 · wireframe':k>.08?'Prototype version 3 · clickable':'Final design';
+    txt(v,28,H-22,15,C.ink,.95,'left',600,FONT);txt('Move the pointer to turn the carousel',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Plan & cost · Budget river: the 5.18 billion đồng first-year budget flows as coins into its four phases; hover a stream to see it
+plan(){
+  const V=[['Build · months 1–3','634 million đ',634],['Pilot · months 4–6','866 million đ',866],['Grow · months 7–12','3.21 billion đ',3210],['Contingency (10%)','471 million đ',471]],tot=5181;
+  const x0=W*.06,x1=W>760?W*.8:W*.72,top=H*.16,ht=H*.64,gap=H*.04,k=(ht-3*gap)/tot,xm=(x0+x1)/2,r=rnd(12);
+  let cs=0,ct=0;const B=V.map(([n,a,v],i)=>{const b={n,a,v,s0:top+cs*ht/tot,s1:top+(cs+v)*ht/tot,t0:top+ct*k+i*gap};b.t1=b.t0+v*k;cs+=v;ct+=v;return b});
+  const cub=(a,b,c,d,u)=>{const m=1-u;return m*m*m*a+3*m*m*u*b+3*m*u*u*c+u*u*u*d};
+  const pt=(b,u,f)=>{const x=cub(x0,xm,xm,x1,u),ya=cub(b.s0,b.s0,b.t0,b.t0,u),yb=cub(b.s1,b.s1,b.t1,b.t1,u);return [x,lerp(ya,yb,f)]};
+  const path=b=>{ctx.beginPath();ctx.moveTo(x0,b.s0);ctx.bezierCurveTo(xm,b.s0,xm,b.t0,x1,b.t0);ctx.lineTo(x1,b.t1);ctx.bezierCurveTo(xm,b.t1,xm,b.s1,x0,b.s1);ctx.closePath()};
+  const coins=Array.from({length:320},(_,i)=>{const bi=i<20?0:i<48?1:i<290?2:3;return {b:bi,u:r(),f:.1+r()*.8,sp:.07+r()*.06}});
+  const hl=[0,0,0,0];
+  return s=>{
+    const rev=ease(clamp(s.p*1.35)),xr=x0+(x1-x0+40)*rev;let hov=-1;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,xr,H);ctx.clip();
+    B.forEach((b,i)=>{path(b);if(s.mon&&ctx.isPointInPath(s.mx*DPR,s.my*DPR))hov=i});
+    B.forEach((b,i)=>{hl[i]=lerp(hl[i],hov===i?1:0,1-Math.exp(-s.dt*8));path(b);ctx.fillStyle=i===2?C.or:C.ink;A((i===2?.16:.09)+hl[i]*.2);ctx.fill()});
+    for(const c of coins){c.u+=c.sp*s.dt*(1+hl[c.b]*1.5);if(c.u>1)c.u-=1;const [x,y]=pt(B[c.b],c.u,c.f+Math.sin(s.t*2+c.u*9)*.04);if(x>xr)continue;
+      ctx.fillStyle=C.or;A(.75);dot(x,y,2.6+hl[c.b]*1.4)}
+    ctx.restore();
+    ctx.fillStyle=C.ink;A(.85);ctx.fillRect(x0-6,top,8,ht);txt('5.18 billion đ · first year',x0-6,top-14,15,C.ink,.95,'left',600,FONT);
+    B.forEach((b,i)=>{const sh=clamp((rev-.55-i*.08)/.15);if(sh<=0)return;ctx.fillStyle=i===2?C.or:C.ink;A(.9*sh);ctx.fillRect(x1,b.t0,8,b.t1-b.t0);
+      txt(b.n,x1+18,(b.t0+b.t1)/2-2,13.5,C.ink,sh*(.85+hl[i]*.15),'left',600);txt(b.a,x1+18,(b.t0+b.t1)/2+16,13,i===2?C.ort:C.ink2,sh,'left',600)});
+    txt('Year 2 onwards: about 2.11 billion đ a year · hover a stream',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Outlook · Take flight: motorbikes ride the road; as you scroll, each trip replaced by the bus lifts off as a bird and joins a flock that avoids the pointer
+outlook(){
+  const N=64,road=H*.88,r=rnd(3),Ag=Array.from({length:N},(_,i)=>({x:r()*W,y:road,vx:1+r()*.8,vy:0,k:(i+.5)/N,m:0,ph:r()*TAU}));
+  return s=>{
+    const g=ctx.createRadialGradient(W*.5,H*.1,0,W*.5,H*.1,Math.max(W,H)*.7);g.addColorStop(0,C.or);g.addColorStop(1,'rgba(0,0,0,0)');A(.08+.3*ease(s.p));ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    ctx.strokeStyle=C.ink;A(.35);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,road+10);ctx.lineTo(W,road+10);ctx.stroke();ctx.setLineDash([18,14]);ctx.lineDashOffset=-s.t*40;A(.25);ctx.beginPath();ctx.moveTo(0,road+26);ctx.lineTo(W,road+26);ctx.stroke();ctx.setLineDash([]);
+    const ax=W*.5+Math.sin(s.t*.23)*W*.32,ay=H*.32+Math.cos(s.t*.31)*H*.12;let fl=0;
+    for(const a of Ag){a.m=lerp(a.m,a.k<s.p*1.06?1:0,1-Math.exp(-s.dt*2.2));
+      if(a.m<.5){a.vx+=(1.8-a.vx)*.05;a.vy+=(road-a.y)*.04;a.vy*=.8}
+      else{fl++;let sx=0,sy=0,cx=0,cy=0,vx=0,vy=0,c=0;
+        for(const b of Ag){if(b===a||b.m<.5)continue;const dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy;if(d2<4900){c++;cx+=b.x;cy+=b.y;vx+=b.vx;vy+=b.vy;if(d2<500){sx-=dx;sy-=dy}}}
+        if(c){a.vx+=((cx/c-a.x)*.002+(vx/c-a.vx)*.05);a.vy+=((cy/c-a.y)*.002+(vy/c-a.vy)*.05)}
+        a.vx+=sx*.012+(ax-a.x)*.0008;a.vy+=sy*.012+(ay-a.y)*.0008;
+        if(s.mon){const dx=a.x-s.mx,dy=a.y-s.my,d2=dx*dx+dy*dy;if(d2<22500){const d=Math.sqrt(d2)||1;a.vx+=dx/d*.6;a.vy+=dy/d*.6}}
+        const v=Math.hypot(a.vx,a.vy)||1,mxv=3.2;if(v>mxv){a.vx*=mxv/v;a.vy*=mxv/v}}
+      a.x+=a.vx*s.k;a.y+=a.vy*s.k;if(a.x>W+20)a.x=-20;if(a.x<-20)a.x=W+20;
+      ctx.save();ctx.translate(a.x,a.y);
+      if(a.m<.98){A(.75*(1-a.m));ctx.strokeStyle=C.ink;ctx.fillStyle=C.ink;ctx.lineWidth=2;ctx.beginPath();ctx.arc(-9,-6,5,0,TAU);ctx.arc(9,-6,5,0,TAU);ctx.stroke();ctx.beginPath();ctx.moveTo(-9,-6);ctx.lineTo(-2,-14);ctx.lineTo(8,-14);ctx.lineTo(9,-6);ctx.stroke();dot(0,-24,3.5)}
+      if(a.m>.02){ctx.rotate(Math.atan2(a.vy,a.vx));const fp=Math.sin(s.t*11+a.ph)*6;ctx.strokeStyle=C.or;A(.95*a.m);ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-2,-10-fp);ctx.quadraticCurveTo(-4,-3,2,0);ctx.quadraticCurveTo(-4,3,-2,10+fp);ctx.stroke()}
+      ctx.restore()}
+    txt(`${fl} motorbike trips replaced by the bus`,28,H-60,15,C.ink,.95,'left',600,FONT);txt('Move the pointer through the flock',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// References · Built on evidence: one star per cited source; scrolling draws them into the Dana bus icon; hover a star to read its source
+references(){
+  const src=['Al Jazeera 2025','ASEAN Briefing','DLA Piper','Dtinews 2026a','Dtinews 2026b','EY 2025','Gomez-Hernandez et al. 2023','Hai & Kim Oanh 2013','IQAir n.d.','IQAir 2026','Lao Dong 2026','Linh & Huyen 2025','Minh Hà 2024','Muller & Muller 2015','NodeFlair 2026','RMIT Vietnam 2026','Shop NFC','TECHVIFY','The Hanoi Times','Thy An 2026','Tilleke & Gibbins 2024','Tuoi Tre News 2026','U.S. EPA 2026','Viet Nam News 2025','Viet Nam News 2026a','Viet Nam News 2026b','Viet Nam News 2026c','VietnamNet 2025','VietnamNet 2026','VietnamPlus 2026','VnExpress 2024','VnExpress 2025a','VnExpress 2025b','VOV 2026','VTV 2025a','VTV 2025b','WHO 2021'];
+  const segs=[];const rr=(x,y,w,h,ra)=>{const p=[];const c=[[x+w-ra,y+ra,-90],[x+w-ra,y+h-ra,0],[x+ra,y+h-ra,90],[x+ra,y+ra,180]];for(const [cx,cy,a0] of c)for(let k=0;k<=6;k++){const a=(a0+k*15)*Math.PI/180;p.push([cx+Math.cos(a)*ra,cy+Math.sin(a)*ra])}p.push(p[0]);return p};
+  segs.push(rr(4,3,16,14,3),[[4,11],[20,11]],[[8,17],[8,20]],[[16,17],[16,20]]);
+  const len=q=>q.slice(1).reduce((s,p,i)=>s+Math.hypot(p[0]-q[i][0],p[1]-q[i][1]),0),Ls=segs.map(len),LT=Ls.reduce((a,b)=>a+b),N=src.length;
+  const S=Math.min(W>760?W*.36:W*.7,H*.72)/18,cx=W>760?W*.74:W*.5,cy=H*.5,r=rnd(17),stars=[];
+  let si=0,acc=0;const per=LT/N;
+  segs.forEach((q,qi)=>{let want=Math.max(2,Math.round(Ls[qi]/per));if(qi===0)want=N-3*2;const tl=Ls[qi];
+    for(let m=0;m<want&&stars.length<N;m++){let d=qi===0?m/want*tl:m/(want-1)*tl,i=1;while(i<q.length-1&&len(q.slice(0,i+1))<d)i++;
+      const l0=len(q.slice(0,i)),sl=Math.hypot(q[i][0]-q[i-1][0],q[i][1]-q[i-1][1])||1,u=clamp((d-l0)/sl),ux=lerp(q[i-1][0],q[i][0],u),uy=lerp(q[i-1][1],q[i][1],u);
+      stars.push({n:src[stars.length],seg:qi,tx:cx+(ux-12)*S,ty:cy+(uy-11.5)*S,sx:r()*W,sy:r()*H,ph:r()*TAU,x:0,y:0})}});
+  const dust=Array.from({length:180},()=>({x:r()*W,y:r()*H,ph:r()*TAU,s:.5+r()*1.2}));
+  return s=>{
+    ctx.fillStyle=C.ink;for(const d of dust){A(.15+.2*Math.sin(s.t*1.6+d.ph));dot(d.x,d.y,d.s)}
+    stars.forEach((st,i)=>{const f=ease(clamp(s.p*1.7-i/N*.7));st.f=f;const dx=Math.sin(s.t*.4+st.ph)*24,dy=Math.cos(s.t*.33+st.ph)*18;
+      let x=lerp(st.sx+dx,st.tx,f),y=lerp(st.sy+dy,st.ty,f);
+      if(s.mon&&f<.95){const ddx=s.mx-x,ddy=s.my-y,d=Math.hypot(ddx,ddy);if(d<200){x+=ddx*(1-d/200)*.25;y+=ddy*(1-d/200)*.25}}st.x=x;st.y=y});
+    ctx.strokeStyle=C.or;ctx.lineWidth=2.5;ctx.lineCap='round';
+    for(let i=1;i<N;i++){const a=stars[i-1],b=stars[i];if(a.seg!==b.seg)continue;A(clamp((Math.min(a.f,b.f)-.85)/.15)*.85);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    const fst=stars.filter(t=>t.seg===0);if(fst.length>2){const a=fst[fst.length-1],b=fst[0];A(clamp((Math.min(a.f,b.f)-.85)/.15)*.85);ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
+    let near=null,nd=1e9;for(const st of stars){const tw=.7+.3*Math.sin(s.t*3+st.ph);ctx.fillStyle=C.or;A(.25*tw);dot(st.x,st.y,9);A(1);ctx.fillStyle=st.f>.9?C.or:C.ink;dot(st.x,st.y,3.6);
+      if(s.mon){const d=Math.hypot(s.mx-st.x,s.my-st.y);if(d<nd&&d<44){nd=d;near=st}}}
+    if(near){ctx.strokeStyle=C.ink;A(.9);ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(near.x,near.y,10,0,TAU);ctx.stroke();ctx.font=`600 14px ${SANS}`;const tw=ctx.measureText(near.n).width;ctx.fillStyle=C.bg;A(.92);rrect(near.x+16,near.y-28,tw+20,30,8);ctx.fill();txt(near.n,near.x+26,near.y-8,14,C.ink,1,'left',600)}
+    txt(`${N} sources · hover a star to read one`,W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+// Appendices · Into the tunnel: arches and light streaks rush past; scroll faster to go faster, the pointer steers the view
+appendices(){
+  const r=rnd(9),S=Array.from({length:240},()=>({a:r()*TAU,rr:.35+r()*.75,z:r(),c:r()<.3})),M=Math.max(W,H);let spd=.12,vx=W/2,vy=H*.46,dist=0;
+  return s=>{
+    spd=lerp(spd,.12+Math.min(2.6,Math.abs(s.vel)/700),1-Math.exp(-s.dt*3));dist+=spd*s.dt;
+    vx=lerp(vx,W/2+(s.mon?(s.mx-W/2)*.3:0),1-Math.exp(-s.dt*3));vy=lerp(vy,H*.46+(s.mon?(s.my-H/2)*.18:0),1-Math.exp(-s.dt*3));
+    for(let k=0;k<12;k++){const d=mod(k/12+dist*.5,1),sc=14+d**3*M*1.3,al=Math.min(1,d*2)*(d>.92?(1-d)/.08:1);
+      ctx.strokeStyle=k%4===0?C.or:C.ink;A(al*.7);ctx.lineWidth=k%4===0?3:1.6;ctx.beginPath();ctx.moveTo(vx-sc,vy+sc*.95);ctx.lineTo(vx-sc,vy);ctx.arc(vx,vy,sc,Math.PI,0);ctx.lineTo(vx+sc,vy+sc*.95);ctx.stroke();
+      ctx.fillStyle=C.or;A(al);dot(vx-sc*.72,vy-sc*.62,Math.max(1,sc*.03));dot(vx+sc*.72,vy-sc*.62,Math.max(1,sc*.03))}
+    ctx.strokeStyle=C.ink;A(.6);ctx.lineWidth=2.5;for(const sg of [-1,1]){ctx.beginPath();ctx.moveTo(vx+sg*8,vy+16);ctx.lineTo(vx+sg*M*.55,vy+M*1.2);ctx.stroke()}
+    ctx.lineCap='round';
+    for(const p of S){const z0=p.z;p.z-=spd*s.dt*.9;if(p.z<=.03){p.z=1;p.a=Math.random()*TAU}
+      const f0=Math.min(60,.16/z0),f1=Math.min(60,.16/p.z),R=Math.min(W,H)*.5*p.rr;
+      ctx.strokeStyle=p.c?C.or:C.ink;A((1-p.z)*.8);ctx.lineWidth=.6+(1-p.z)*2.2;ctx.beginPath();ctx.moveTo(vx+Math.cos(p.a)*R*f0,vy+Math.sin(p.a)*R*f0);ctx.lineTo(vx+Math.cos(p.a)*R*f1,vy+Math.sin(p.a)*R*f1);ctx.stroke()}
+    txt('Scroll faster to speed up · the pointer steers',W-28,H-16,13,C.ink2,.9,'right',500)};
+},
+};
+
+let lenis=null;
+if(!still&&window.Lenis){try{lenis=new Lenis({lerp:.085,smoothWheel:true,wheelMultiplier:1});window.__lenis=lenis}catch(e){lenis=null}}
+let draw=null,cur='',prog=0,lastY=scrollY,vel=0,mx=-1e4,my=-1e4,pmx=-1e4,pmy=-1e4,mon=false,last=performance.now(),running=false;
+function curPage(){const pg=document.querySelector('.page:not([hidden])');return pg?pg.id.slice(2):'home'}
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cv.style.width=W+'px';cv.style.height=H+'px'}
+function target(){const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);return clamp(scrollY/max)}
+function build(){size();readCols();cur=curPage();draw=(scenes[cur]||scenes.home)();prog=target();if(still)paint(performance.now(),true)}
+function paint(now,once){
+  const dt=Math.min(.05,Math.max(.001,(now-last)/1000));last=now;
+  const y=scrollY;vel=lerp(vel,(y-lastY)/dt,.15);lastY=y;
+  prog=once?.6:lerp(prog,target(),1-Math.exp(-dt*9));
+  if(mon){if(pmx<-9000){pmx=mx;pmy=my}pmx=lerp(pmx,mx,1-Math.exp(-dt*14));pmy=lerp(pmy,my,1-Math.exp(-dt*14))}
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,W,H);ctx.lineCap='butt';
+  if(draw)draw({p:prog,t:now/1000,dt,k:dt*60,vel:once?0:vel,mx:pmx,my:pmy,mon:mon&&!once});
+}
+function loop(now){if(document.hidden){running=false;return}if(lenis)lenis.raf(now);paint(now);requestAnimationFrame(loop)}
+function start(){if(still||running)return;running=true;last=performance.now();requestAnimationFrame(loop)}
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;mon=true},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>{mon=false;pmx=-1e4});addEventListener('blur',()=>{mon=false;pmx=-1e4});
+addEventListener('hashchange',()=>setTimeout(()=>{if(curPage()===cur)return;cv.style.opacity=0;setTimeout(()=>{build();cv.style.opacity=''},320)},0));
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(build,150)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)start()});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>setTimeout(readCols,50));
+new MutationObserver(()=>setTimeout(readCols,50)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{build();start()});
+build();start();
+}
+
+</script>
+</body>
+</html>
